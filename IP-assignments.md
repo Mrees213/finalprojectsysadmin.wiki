@@ -8,6 +8,6 @@ Milestone 1:
 * FW (Firewall) - 172.16.1.2 LAN, 10.0.17.175 WAN
 * MGMT1 (Management 1) - 172.16.1.14
 
-Milestone 2:
+Milestone 2 (not done yet):
 
 * MGMT2 (Management 2) - 172.16.1.99
