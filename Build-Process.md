@@ -47,6 +47,58 @@ dc1, as the primary domain controller, is an exception to this rule: The _unname
 
 ## Promoting dc1-sentinels to domain controller - done by Daniel Milliren
 
-...
+As the unnamed Administrator, I ran the following in order:
+
+1. `Install-WindowsFeature AD-Domain-Services -IncludeManagementTools`
+2. `Install-ADDSForest -DomainName sentinels.local`
+
+## Managing dc1
+
+As my named local admin account on mgmt1, I did the following:
+
+1. Upon right-clicking `This PC` in File Explorer, I went into `Properties > Computer name, domain, and workgroup settings > Change settings...`
+2. In the new window, I clicked `Change...` under the `Computer Name` tab.
+3. A second new window pops up, under which I select `Domain:` in the `Member of` section.
+4. I typed `sentinels.local` into the `Domain:` field.
+5. I then restarted mgmt1 when prompted to do so.
+
+This joined mgmt1 to the domain. I needed to do this first so as to minimize usage of the unnamed domain administrator, since I am creating the named domain users from mgmt1.
+
+Upon restart, I logged into mgmt1 as `SENTINELS\Administrator` (as there is a local unnamed administrator with the username `Administrator` on mgmt1). This allowed me to do the following in Server Manager:
+
+1. Click on `Manage > Add Roles and Features`.
+2. Under `Features > Remote Server Administration Tools > Role Administration Tools`, I selected the following features:
+* * `AD DS and AD LDS Tools`
+* * `DHCP Server Tools`
+* * `DNS Server Tools`
+* * `File Services Tools`
+3. Install the features.
+4. Right-click `All Servers` in the sidebar and click `Add Servers`.
+5. Add dc1-sentinels to the server list.
+
+Once this is done, it is now possible for me to create the domain administrators and non-domain users for all three of us.
+
+## Creating domain users
+
+There are six domain users I created:
+
+* `daniel.milliren-adm`
+* `derek.aquino-adm`
+* `morgan.rees-adm`
+* `daniel.milliren`
+* `derek.aquino`
+* `morgan.rees`
+
+I created them as follows:
+
+1. In Server Manager, click `Tools > Active Directory Users and Computers`.
+2. In the new window, go into `sentinels.local > Users`.
+3. Right-click `sentinels.local > Users` and click `New > User` in the right-click menu.
+4. Rules for who has to change password at next logon are identical to before:
+* * Uncheck `User must change password at next logon` for myself.
+* * Check `User must change password at next logon` for Derek and Morgan.
+5. Add the accounts ending in `-adm` to the `Domain Admins` group.
 
 ## Redundant ADDS - To be done
+
+...
