@@ -101,4 +101,6 @@ I created them as follows:
 
 ## Redundant ADDS - To be done
 
+Source: ["Implementing Redundancy to Prevent Active Directory Failures"](https://reintech.io/blog/implementing-redundancy-active-directory) by Arthur C. Codex for _ReIntech Media_.
+
 ...
