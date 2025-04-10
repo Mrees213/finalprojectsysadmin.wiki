@@ -115,6 +115,14 @@ Get-DnsClientServerAddress -InterfaceIndex 5
 <br>
 Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 172.16.1.12,172.16.1.13
 
+//Adding the computers to our domain
+**This will add the computer to the domain name listed below and it will prompt the user for the password and then force restart once successful.**
+<br>
+Add-Computer -DomainName "sentinels.local" -Credential (Get-Credential) -Restart
+**Checking what domain the current computer is on**
+<br>
+systeminfo | findstr /B /C:"Domain"
+
 ## Redundant ADDS - To be done
 
 Source: ["Implementing Redundancy to Prevent Active Directory Failures"](https://reintech.io/blog/implementing-redundancy-active-directory) by Arthur C. Codex for _ReIntech Media_.
