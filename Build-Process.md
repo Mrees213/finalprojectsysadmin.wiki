@@ -116,9 +116,11 @@ Get-DnsClientServerAddress -InterfaceIndex 5
 Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 172.16.1.12,172.16.1.13
 <br>
 //Adding the computers to our domain
+<br>
 **This will add the computer to the domain name listed below and it will prompt the user for the password and then force restart once successful.**
 <br>
 Add-Computer -DomainName "sentinels.local" -Credential (Get-Credential) -Restart
+<br>
 **Checking what domain the current computer is on**
 <br>
 systeminfo | findstr /B /C:"Domain"
