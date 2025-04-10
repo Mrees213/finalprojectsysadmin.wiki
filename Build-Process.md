@@ -21,10 +21,10 @@ For mgmt1, w1, and w2:
 * Right-click `Ethernet0` and click `Properties`.
 * From here, assign the IP as per the IP assignments page.
 
-For Windows machines, you can also use PowerShell to configure DNS settings:
+//For Windows machines, you can also use PowerShell to configure DNS settings:
 
 * To view current DNS server configuration:
-<br>
+
 **Get-DnsClientServerAddress**
 * To view DNS configuration for a specific network interface:
 <br>
