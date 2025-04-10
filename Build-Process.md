@@ -21,19 +21,6 @@ For mgmt1, w1, and w2:
 * Right-click `Ethernet0` and click `Properties`.
 * From here, assign the IP as per the IP assignments page.
 
-## **PowerShell method for DNS configuration - done by Derek Aquino**
-For Windows machines, you can also use PowerShell to configure DNS settings:
-**To view current DNS server configuration**
-<br>
-Get-DnsClientServerAddress
-
-**To view DNS configuration for a specific network interface**
-<br>
-Get-DnsClientServerAddress -InterfaceIndex 5
-
-**To set the DNS servers (pointing to domain controllers)**
-<br>
-Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 172.16.1.12,172.16.1.13
 
 For dc1 and dc2:
 
@@ -112,6 +99,20 @@ I created them as follows:
 * * Uncheck `User must change password at next logon` for myself.
 * * Check `User must change password at next logon` for Derek and Morgan.
 5. Add the accounts ending in `-adm` to the `Domain Admins` group.
+
+## **PowerShell method for DNS configuration - done by Derek Aquino**
+For Windows machines, you can also use PowerShell to configure DNS settings:
+**To view current DNS server configuration**
+<br>
+Get-DnsClientServerAddress
+
+**To view DNS configuration for a specific network interface**
+<br>
+Get-DnsClientServerAddress -InterfaceIndex 5
+
+**To set the DNS servers (pointing to domain controllers)**
+<br>
+Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 172.16.1.12,172.16.1.13
 
 ## Redundant ADDS - To be done
 
