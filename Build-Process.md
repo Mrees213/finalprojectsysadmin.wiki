@@ -22,7 +22,7 @@ For mgmt1, w1, and w2:
 * From here, assign the IP as per the IP assignments page.
 
 ## **PowerShell method for DNS configuration - done by Derek Aquino**
-### For Windows machines, you can also use PowerShell to configure DNS settings:
+For Windows machines, you can also use PowerShell to configure DNS settings:
 # To view current DNS server configuration
 Get-DnsClientServerAddress
 
