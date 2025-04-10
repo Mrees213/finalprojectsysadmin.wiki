@@ -32,6 +32,7 @@ Get-DnsClientServerAddress
 Get-DnsClientServerAddress -InterfaceIndex 5
 
 **To set the DNS servers (pointing to domain controllers)**
+<br>
 Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 172.16.1.12,172.16.1.13
 
 For dc1 and dc2:
