@@ -101,20 +101,21 @@ I created them as follows:
 5. Add the accounts ending in `-adm` to the `Domain Admins` group.
 
 ## **PowerShell method for DNS configuration - done by Derek Aquino**
+<br>
 //For Windows machines, you can also use PowerShell to configure DNS settings:
 <br>
 **To view current DNS server configuration**
 <br>
 Get-DnsClientServerAddress
-
+<br>
 **To view DNS configuration for a specific network interface**
 <br>
 Get-DnsClientServerAddress -InterfaceIndex 5
-
+<br>
 **To set the DNS servers (pointing to domain controllers)**
 <br>
 Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 172.16.1.12,172.16.1.13
-
+<br>
 //Adding the computers to our domain
 **This will add the computer to the domain name listed below and it will prompt the user for the password and then force restart once successful.**
 <br>
