@@ -23,13 +23,13 @@ For mgmt1, w1, and w2:
 
 ## **PowerShell method for DNS configuration - done by Derek Aquino**
 For Windows machines, you can also use PowerShell to configure DNS settings:
-# To view current DNS server configuration
+**To view current DNS server configuration**
 Get-DnsClientServerAddress
 
-# To view DNS configuration for a specific network interface
+**To view DNS configuration for a specific network interface**
 Get-DnsClientServerAddress -InterfaceIndex 5
 
-# To set the DNS servers (pointing to domain controllers)
+**To set the DNS servers (pointing to domain controllers)**
 Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 172.16.1.12,172.16.1.13
 
 For dc1 and dc2:
