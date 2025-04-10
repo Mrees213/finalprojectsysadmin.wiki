@@ -102,6 +102,7 @@ I created them as follows:
 
 ## **PowerShell method for DNS configuration - done by Derek Aquino**
 For Windows machines, you can also use PowerShell to configure DNS settings:
+<br>
 **To view current DNS server configuration**
 <br>
 Get-DnsClientServerAddress
