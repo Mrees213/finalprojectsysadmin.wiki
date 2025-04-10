@@ -101,7 +101,7 @@ I created them as follows:
 5. Add the accounts ending in `-adm` to the `Domain Admins` group.
 
 ## **PowerShell method for DNS configuration - done by Derek Aquino**
-For Windows machines, you can also use PowerShell to configure DNS settings:
+//For Windows machines, you can also use PowerShell to configure DNS settings:
 <br>
 **To view current DNS server configuration**
 <br>
