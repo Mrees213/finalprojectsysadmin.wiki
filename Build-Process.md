@@ -155,3 +155,13 @@ The steps for this, according to _Radish Logic_'s article ["Adding a Secondary A
 8. Once reaching the `Prerequisites Check` step, hit `Install`.
 
 Since Derek already set the DNS servers to have each other as alternate DNS servers, dc2 should now be a redundant ADDS. Now, as per _Radish Logic_'s instructions, set the alternate DNS IP for the interface for the client machines w1, w2, and mgmt1 to 172.16.1.13.
+
+## Troubleshooting dc2 - done by Daniel Milliren, currently in progress
+
+First, I used _Windows OS Hub_'s article titled ["Add an Additional Domain Controller to an Existing AD Domain"](https://woshub.com/add-domain-controller-existing-ad-domain/) to find some lead on troubleshooting DC2, because it's clear that DC2 is not allowing logons.
+
+I ran `repadmin /replsummary` on both computers, and I got AD replication error 8524 in the output. That's a problem.
+
+AD replication error 8524 is a _catch-all_ error for DNS issues, according to [Microsoft Learn](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/replication-error-8524). This means that some resolution is failing. Indeed, when I pinged mgmt1 from dc1, mgmt1 didn't respond, but when I pinged dc1 from mgmt1, dc1 did respond. This is bizarre, to say the least.
+
+This section is incomplete. I'm still working on this issue, as I need to find what's causing the 8524 error.
