@@ -154,5 +154,4 @@ The steps for this, according to _Radish Logic_'s article ["Adding a Secondary A
 7. Keep clicking `Next` until you reach the `Prerequisites Check` step.
 8. Once reaching the `Prerequisites Check` step, hit `Install`.
 
-Since Derek already set the DNS servers to have each other as alternate DNS servers, dc2 should now be a redundant ADDS.
-...
+Since Derek already set the DNS servers to have each other as alternate DNS servers, dc2 should now be a redundant ADDS. Now, as per _Radish Logic_'s instructions, set the alternate DNS IP for the interface for the client machines w1, w2, and mgmt1 to 172.16.1.13.
