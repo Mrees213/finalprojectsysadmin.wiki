@@ -127,8 +127,32 @@ Add-Computer -DomainName "sentinels.local" -Credential (Get-Credential) -Restart
 <br>
 systeminfo | findstr /B /C:"Domain"
 
-## Redundant ADDS - To be done
+## Redundant ADDS - Done by Daniel Milliren
 
-Source: ["Implementing Redundancy to Prevent Active Directory Failures"](https://reintech.io/blog/implementing-redundancy-active-directory) by Arthur C. Codex for _ReIntech Media_.
+According to ["Implementing Redundancy to Prevent Active Directory Failures"](https://reintech.io/blog/implementing-redundancy-active-directory) by Arthur C. Codex for _ReIntech Media_, it should be possible to create a redundant domain controller by running the following command on dc2-sentinels:
 
+```powershell
+Install-ADDSDomainController -NoGlobalCatalog:$false -CreateDnsDelegation:$false -Credential (Get-Credential) -CriticalReplicationOnly:$false -DatabasePath "C:\Windows\NTDS" -DomainName "sentinel.local" -InstallDns:$true -LogPath "C:\Windows\NTDS" -NoRebootOnCompletion:$false -SiteName "Default-First-Site-Name" -SysvolPath "C:\Windows\SYSVOL" -Force:$true
+```
+
+However, this didn't work, with `Install-ADDSDomainController` in particular being unrecognized by dc2. Therefore, I tried to set this up manually in Server Manager instead.
+
+The steps for this, according to _Radish Logic_'s article ["Adding a Secondary Active Directory Domain Controller on Windows Server 2016"](https://www.radishlogic.com/windows/adding-a-secondary-active-directory-domain-controller-on-windows-server-2016/), are as follows:
+
+1. Go into `Manage > Add Roles and Features`, then select `dc2-sentinels` after adding it to the All Servers menu.
+* * Those wondering how to add a server can go see the *Managing dc1* section for more information.
+2. Go add the AD roles and features (same ones as the ones used for dc1).
+3. In the post-install configuration window (indicated with a notification under the flag icon), the options under Post-Deployment Configuration should be as follows:
+* * `Add a domain controller to an existing domain` is checked
+* * `Domain:` field should match the domain name
+* * Click the `Change...` button and supply the credentials of a domain admin.
+4. On the next step, make sure the following capabilities are checked:
+* * `Domain Name System (DNS) Server`
+* * `Global Catalog (GC)`
+5. Set the DSRM password.
+6. Under the `Additional Options` step, make sure it's replicating from dc1.
+7. Keep clicking `Next` until you reach the `Prerequisites Check` step.
+8. Once reaching the `Prerequisites Check` step, hit `Install`.
+
+Since Derek already set the DNS servers to have each other as alternate DNS servers, dc2 should now be a redundant ADDS.
 ...
