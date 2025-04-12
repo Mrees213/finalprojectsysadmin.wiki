@@ -199,6 +199,4 @@ The command is as follows:
 Install-ADDSDomainController -InstallDns -DomainName "sentinels.local"
 ```
 
-And boom! DC1 is reinstalled.
-
-This section is incomplete. I have to re-run some of the same tests from before to make sure the issue is fixed.
+And boom! DC1 is reinstalled, and we have redundant ADDS.
