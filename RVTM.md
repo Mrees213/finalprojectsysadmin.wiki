@@ -4,7 +4,7 @@ The table below is a _requirements verification traceability matrix_, or RVTM. T
 <th>Requirement</th><th>Description</th><th>Test</th>
 <tr>
 <td>1</td>
-<td>dc1 and dc2 must be redundant. For any given fake user that has never been entered as credentials before, the login screen must only state that it couldn't connect to the domain if both dc1 and dc2 are off (from mgmt1).</td>
+<td>dc1 and dc2 must be redundant. For any given fake user that has never been entered as credentials before, the login screen must only state that it couldn't connect to the domain if both dc1 and dc2 are off.</td>
 <td>1</td>
 </tr>
 <tr>
