@@ -164,4 +164,12 @@ I ran `repadmin /replsummary` on both computers, and I got AD replication error 
 
 AD replication error 8524 is a _catch-all_ error for DNS issues, according to [Microsoft Learn](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/replication-error-8524). This means that some resolution is failing. Indeed, when I pinged mgmt1 from dc1, mgmt1 didn't respond, but when I pinged dc1 from mgmt1, dc1 did respond. This is bizarre, to say the least.
 
+The next step was running `DCDIAG /TEST:DNS`, which showed an issue with the records, primarily on DC1's end. Microsoft Learn's article recommended the following steps, which I did:
+
+1. Run `repadmin /showrepl dc1-sentinel.sentinel.local` on dc1.
+2. Run `repadmin /showrepl dc2-sentinel.sentinel.local` on dc2.
+3. If there is a mismatch between the Object GUIDs, then one of the domain controllers has a stale NTDS settings object, which is the one that was created earlier. The NTDS settings objects to check can be found in `Active Directory Sites and Services > Sites > Default-Site-First-Name > Servers > DC1-SENTINELS` and `Active Directory Sites and Services > Sites > Default-Site-First-Name > Servers > DC2-SENTINELS`.
+
+The article recommended me to delete the NTDS settings object that was created earlier. One problem: _The NTDS settings object is the object that represents a Domain Controller in Active Directory_, meaning that this amounted to improper uninstallation of the ADDS role from dc1. I have to remove it via Server Manager and then reinstall ADDS on April 12th.
+
 This section is incomplete. I'm still working on this issue, as I need to find what's causing the 8524 error.
