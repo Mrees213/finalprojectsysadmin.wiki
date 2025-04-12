@@ -170,6 +170,35 @@ The next step was running `DCDIAG /TEST:DNS`, which showed an issue with the rec
 2. Run `repadmin /showrepl dc2-sentinel.sentinel.local` on dc2.
 3. If there is a mismatch between the Object GUIDs, then one of the domain controllers has a stale NTDS settings object, which is the one that was created earlier. The NTDS settings objects to check can be found in `Active Directory Sites and Services > Sites > Default-Site-First-Name > Servers > DC1-SENTINELS` and `Active Directory Sites and Services > Sites > Default-Site-First-Name > Servers > DC2-SENTINELS`.
 
-The article recommended me to delete the NTDS settings object that was created earlier. One problem: _The NTDS settings object is the object that represents a Domain Controller in Active Directory_, meaning that this amounted to improper uninstallation of the ADDS role from dc1. I have to remove it via Server Manager and then reinstall ADDS on April 12th.
+The article recommended me to delete the NTDS settings object that was created earlier. One problem: _The NTDS settings object is the object that represents a Domain Controller in Active Directory_, meaning that this amounted to improper uninstallation of the ADDS role from dc1. I have to remove it via Server Manager and then reinstall ADDS.
 
-This section is incomplete. I'm still working on this issue, as I need to find what's causing the 8524 error.
+The way to do this requires me to first _demote_ dc1. [According to Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/demoting-domain-controllers-and-domains--level-200-), the process for this can be summed up as follows:
+
+1. Go into `Tools > Remove Roles and Features... > Server Selection` and select dc1.
+2. Go into `Server Roles` and uncheck `Active Directory Domain Services`.
+3. This will show a popup. Remove the management tools from dc1-sentinels.
+4. Another popup will show, displaying "Validation Results". Click the `Demote this domain controller` link.
+5. Yet another popup will show, asking for credentials. Press the `Change...` button and enter your domain admin credentials. Hit `Next` after this.
+6. Check `Proceed with removal` and hit `Next`.
+7. Set the local administrator password and write it down. You'll need it to reinstall AD.
+8. Hit `Next` and then `Demote`.
+
+Now, redundant ADDS is a primary-primary setup. Replication is a two-way street, not a one-way street. This is why redundancy works for ADDS. Therefore, I can check Microsoft Learn for an alternative to the issue of "how do I make this a redundant domain controller" that I ran into last time. [This article](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-) explains that the following command will install the AD-Domain-Services role:
+
+```powershell
+Install-WindowsFeature -name AD-Domain-Services -IncludeManagementTools
+```
+
+This installs the ADDSDeployment cmdlets. Of these, the relevant cmdlet is [`Install-ADDSDomainController`](https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsdomaincontroller?view=windowsserver2025-ps).
+
+I needed to first set dc1-sentinels's primary DNS to dc2-sentinels (see the *IP Addresses and Local Users* section for more information on how I did this) for the time being.
+
+The command is as follows:
+
+```powershell
+Install-ADDSDomainController -InstallDns -DomainName "sentinels.local"
+```
+
+And boom! DC1 is reinstalled.
+
+This section is incomplete. I have to re-run some of the same tests from before to make sure the issue is fixed.
