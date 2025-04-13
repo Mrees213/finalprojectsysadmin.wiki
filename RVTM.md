@@ -23,7 +23,7 @@ The table below is a _requirements verification traceability matrix_, or RVTM. T
 
 The requirements this fully demonstrates are as follows:
 
-*1* - Redundant ADDS
+**1** - Redundant ADDS
 
 Take 3 users that do not exist on the domain and which have never been entered into a domain computer. Let's use the following example names for this document:
 
