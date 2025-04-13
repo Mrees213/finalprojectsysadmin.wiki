@@ -15,7 +15,7 @@ The table below is a _requirements verification traceability matrix_, or RVTM. T
 <tr>
 <td>2</td>
 <td>All computers should be able to ping Google.</td>
-<td>3</td>
+<td>2</td>
 </tr>
 </table>
 
@@ -61,3 +61,19 @@ This proves that a query to the domain controllers gets a valid response in all 
 - When DC1 is up and DC2 is down
 - When DC1 is up and DC2 is also up
 - When DC1 is down and DC2 is up
+
+# Test 2
+
+The requirements this fully demonstrates are as follows:
+
+**1.1** - Ability to ping domain controllers
+
+**2** - Ability to ping Google
+
+For each VM, run the following commands:
+
+```cmd
+ping -n 1 google.com
+ping -n 1 dc1-sentinels
+ping -n 1 dc2-sentinels
+```
