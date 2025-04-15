@@ -6,7 +6,7 @@ NOTE: Hostnames are set as per their _lowercase_ abbreviation + `-sentinels`. Fo
 * `dc1-sentinels`
 * `mgmt1-sentinels`
 
-These machines will be cited by the part before the dash.
+These machines were cited by the part before the dash, but after this point, I will describe the full hostname and how it was set.
 
 # Milestone 1
 
@@ -14,12 +14,16 @@ These machines will be cited by the part before the dash.
 
 The first step was assigning IP addresses. The list of IP assignments for this project can be found [here](https://github.com/Mrees213/finalprojectsysadmin/wiki/IP-assignments).
 
-For mgmt1, w1, and w2:
+All machines in this project are listed _by their hostname_.
+
+For mgmt1-sentinels, w1-sentinels, and w2-sentinels:
 
 * Right-click on the network icon and select `Open Network & Internet Settings`.
 * Click `Change Adapter Options` from the window that pops up.
 * Right-click `Ethernet0` and click `Properties`.
 * From here, assign the IP.
+* Right-click `This PC` in File Explorer and click `Properties > Computer name, domain, and workgroup settings > Change Settings`, then click `Computer Name > Change...` in the window that pops up.
+* From there, change the `Computer name:` field to set the host name.
 
 mgmt1-sentinels has the permanent IP of 172.16.1.14. w1-sentinels and w2-sentinels were given the following temporary static IP addresses prior to the setup of DHCP:
 
@@ -42,7 +46,7 @@ dc1-sentinels has the IP address 172.16.1.12 and dc2-sentinels has the IP addres
 
 Next is assigning local administrators.
 
-On w1, w2, and mgmt1:
+On w1-sentinels, w2-sentinels, and mgmt1-sentinels:
 
 * In the start menu's search bar, search and run `lusrmgr.msc`.
 * Double-click the `Users` folder in lusrmgr.
@@ -228,5 +232,15 @@ From here, I ran `nmtui` and changed the following:
 * * `Require IPv4 addressing for this connection` is checked.
 3. I changed the host name to `dhcp1-sentinels.sentinels.local` via the prompt under `Set system hostname`
 4. I pressed Enter on `<OK>` to exit nmtui.
+
+In Server Manager on mgmt1-sentinels, I did the following:
+
+1. I clicked on `Tools > DNS`.
+2. I right-clicked `DNS > dc2-sentinels.sentinels.local > Forward Lookup Zones > sentinels.local` and selected `New Host (A or AAAA)...` from the right-click menu.
+3. In the new window, I configured the settings of the new record as follows:
+* * `Name` is set to `dhcp1-sentinels`.
+* * `IP address` is set to 172.16.1.10.
+* * `Create associated pointer (PTR) record` is checked.
+4. I clicked `Add Host`.
 
 Work in Progress.
