@@ -19,18 +19,26 @@ For mgmt1, w1, and w2:
 * Right-click on the network icon and select `Open Network & Internet Settings`.
 * Click `Change Adapter Options` from the window that pops up.
 * Right-click `Ethernet0` and click `Properties`.
-* From here, assign the IP as per the IP assignments page.
+* From here, assign the IP.
 
+mgmt1-sentinels has the permanent IP of 172.16.1.14. w1-sentinels and w2-sentinels were given the following temporary static IP addresses prior to the setup of DHCP:
 
-For dc1 and dc2:
+* w1-sentinels received 172.16.1.100.
+* w2-sentinels received 172.16.1.100.
+
+All three of the above Windows VMs had their subnet mask set to 255.255.255.0, and all of them had 172.16.1.12 as their primary DNS and 172.16.1.13 as their secondary DNS.
+
+For dc1-sentinels and dc2-sentinels:
 
 * Log in to the machine.
 * Run `sconfig`.
 * Type `8` for Network Settings and hit Enter.
 * Type `1` for the only interface available and hit Enter.
-* Type `1` and hit Enter to change the adapter address and set it as per the IP assignments page.
-* Type `2` and hit Enter to change the adapter's DNS address and set it as per the IP assignments page.
+* Type `1` and hit Enter to change the adapter address and set it.
+* Type `2` and hit Enter to change the adapter's DNS address and set it.
 * Type `4` and hit Enter to return to sconfig's main menu.
+
+dc1-sentinels has the IP address 172.16.1.12 and dc2-sentinels has the IP address 172.16.1.13. Both have a subnet mask of 255.255.255.0.
 
 Next is assigning local administrators.
 
@@ -204,5 +212,21 @@ And boom! DC1 is reinstalled, and we have redundant ADDS.
 ## Redundant DHCP - done by Daniel Milliren
 
 Source: https://kb.isc.org/docs/aa-00502
+
+First, I logged into root on dhcp1-sentinels.
+
+From here, I ran `nmtui` and changed the following:
+
+1. Under `Edit a connection > ens192`, I changed the configuration as follows:
+* * `IPv4 CONFIGURATION` is set to `Manual`.
+* * `IPv6 CONFIGURATION` is set to `Disabled`.
+2. Under `Edit a connection > ens192 > IPv4 CONFIGURATION > Show`, I changed the configuration as follows:
+* * `Addresses` is set to 172.16.1.10/24.
+* * `Gateway` is set to 172.16.1.2.
+* * `DNS servers` is set to list _both_ 172.16.1.12 and 172.16.1.13.
+* * `Search domains` is set to `daniel.local`.
+* * `Require IPv4 addressing for this connection` is checked.
+3. I changed the host name to `dhcp1-sentinels.sentinels.local` via the prompt under `Set system hostname`
+4. I pressed Enter on `<OK>` to exit nmtui.
 
 Work in Progress.
