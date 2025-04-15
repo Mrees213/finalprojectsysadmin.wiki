@@ -1,3 +1,4 @@
+Note: Information here is being transferred to the build document.
 
 Milestone 1:
 
