@@ -200,3 +200,9 @@ Install-ADDSDomainController -InstallDns -DomainName "sentinels.local"
 ```
 
 And boom! DC1 is reinstalled, and we have redundant ADDS.
+
+## Redundant DHCP - done by Daniel Milliren
+
+Source: https://kb.isc.org/docs/aa-00502
+
+Work in Progress.
