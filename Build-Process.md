@@ -243,4 +243,30 @@ In Server Manager on mgmt1-sentinels, I did the following:
 * * `Create associated pointer (PTR) record` is checked.
 4. I clicked `Add Host`.
 
+Next, I logged into root on dhcp2-sentinels.
+
+From here, I ran `nmtui` and changed the following:
+
+1. Under `Edit a connection > ens192`, I changed the configuration as follows:
+* * `IPv4 CONFIGURATION` is set to `Manual`.
+* * `IPv6 CONFIGURATION` is set to `Disabled`.
+2. Under `Edit a connection > ens192 > IPv4 CONFIGURATION > Show`, I changed the configuration as follows:
+* * `Addresses` is set to 172.16.1.11/24.
+* * `Gateway` is set to 172.16.1.2.
+* * `DNS servers` is set to list _both_ 172.16.1.12 and 172.16.1.13.
+* * `Search domains` is set to `daniel.local`.
+* * `Require IPv4 addressing for this connection` is checked.
+3. I changed the host name to `dhcp2-sentinels.sentinels.local` via the prompt under `Set system hostname`
+4. I pressed Enter on `<OK>` to exit nmtui.
+
+In Server Manager on mgmt1-sentinels, I did the following:
+
+1. I clicked on `Tools > DNS`.
+2. I right-clicked `DNS > dc2-sentinels.sentinels.local > Forward Lookup Zones > sentinels.local` and selected `New Host (A or AAAA)...` from the right-click menu.
+3. In the new window, I configured the settings of the new record as follows:
+* * `Name` is set to `dhcp2-sentinels`.
+* * `IP address` is set to 172.16.1.11.
+* * `Create associated pointer (PTR) record` is checked.
+4. I clicked `Add Host`.
+
 Work in Progress.
