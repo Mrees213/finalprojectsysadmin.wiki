@@ -272,3 +272,4 @@ Work in Progress.
 Sources for the rest of this section:
 
 * https://yourlinuxguy.com/?p=269
+* https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/networking_guide/sec-dhcp-configuring-server
