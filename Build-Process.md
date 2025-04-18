@@ -267,9 +267,22 @@ In Server Manager on mgmt1-sentinels, I did the following:
 * * `Create associated pointer (PTR) record` is checked.
 4. I clicked `Add Host`.
 
-Work in Progress.
+On both dhcp1-sentinels and dhcp2-sentinels, I ran the following commands:
+
+```bash
+adduser daniel.milliren-loc
+usermod -aG wheel daniel.milliren-loc
+passwd daniel.milliren-loc
+exit
+```
+
+This series of commands created my named local admin, gave it sudo permissions (the sudoer group in CentOS and Rocky Linux is `wheel`), set my password, and logged out of root.
+
+Now it's time to install DHCP (and harden SSH).
 
 Sources for the rest of this section:
 
 * https://yourlinuxguy.com/?p=269
 * https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/networking_guide/sec-dhcp-configuring-server
+
+Work in progress.
