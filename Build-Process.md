@@ -269,4 +269,6 @@ In Server Manager on mgmt1-sentinels, I did the following:
 
 Work in Progress.
 
-Source: https://yourlinuxguy.com/?p=269
+Sources for the rest of this section:
+
+* https://yourlinuxguy.com/?p=269
