@@ -213,6 +213,8 @@ Install-ADDSDomainController -InstallDns -DomainName "sentinels.local"
 
 And boom! DC1 is reinstalled, and we have redundant ADDS.
 
+# Milestone 2
+
 ## Redundant DHCP - done by Daniel Milliren
 
 First, I logged into root on dhcp1-sentinels.
@@ -280,9 +282,29 @@ This series of commands created my named local admin, gave it sudo permissions (
 
 Now it's time to install DHCP (and harden SSH).
 
-Sources for the rest of this section:
+### Installation and Configuration of DHCP
+
+Sources for this subsection:
 
 * https://yourlinuxguy.com/?p=269
 * https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/networking_guide/sec-dhcp-configuring-server
+* https://tecadmin.net/configuring-dhcp-server-on-centos-redhat/
+* https://idroot.us/how-to-install-dhcp-server-on-centos-7/
+
+I first logged in as my named sudoer user.
+
+Upon logging in, I first ran the following command on both dhcp1-sentinels and dhcp2-sentinels:
+
+```bash
+sudo yum update -y
+sudo yum install dhcp -y
+```
+
+Which means that I now have dhcpd installed on both. Hooray! The next step is configuration of dhcpd to do two things:
+
+1. Cover the range 172.16.1.100 to 172.16.1.150
+2. Perform DHCP failover
+
+The latter is the mechanism by which DHCP incorporates redundancy.
 
 Work in progress.
