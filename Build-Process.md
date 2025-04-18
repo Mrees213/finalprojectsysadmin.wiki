@@ -391,6 +391,6 @@ sudo systemctl enable dhcpd.service
 sudo systemctl start dhcpd.service
 ```
 
-These commands didn't work, alerting me to the fact that dhcpd did not actually install. I have to do some digging to find out how I can install this. How wonderful.
+These last two commands didn't work, alerting me to the fact that dhcpd did not actually install. I have to do some digging to find out how I can install this. How wonderful.
 
 Work in progress.
