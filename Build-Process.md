@@ -215,6 +215,8 @@ And boom! DC1 is reinstalled, and we have redundant ADDS.
 
 # Milestone 2
 
+This section is for Milestone 2's requirements.
+
 ## Redundant DHCP - done by Daniel Milliren
 
 First, I logged into root on dhcp1-sentinels.
