@@ -215,8 +215,6 @@ And boom! DC1 is reinstalled, and we have redundant ADDS.
 
 ## Redundant DHCP - done by Daniel Milliren
 
-Source: https://kb.isc.org/docs/aa-00502
-
 First, I logged into root on dhcp1-sentinels.
 
 From here, I ran `nmtui` and changed the following:
@@ -270,3 +268,5 @@ In Server Manager on mgmt1-sentinels, I did the following:
 4. I clicked `Add Host`.
 
 Work in Progress.
+
+Source: https://yourlinuxguy.com/?p=269
