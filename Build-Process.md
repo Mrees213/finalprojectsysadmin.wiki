@@ -284,7 +284,7 @@ This series of commands created my named local admin, gave it sudo permissions (
 
 Now it's time to install DHCP (and harden SSH).
 
-### Installation and Configuration of DHCP
+### Installation of DHCP
 
 Sources for this subsection:
 
@@ -301,12 +301,96 @@ Upon logging in, I first ran the following command on both dhcp1-sentinels and d
 sudo yum update -y
 sudo yum install dhcp -y
 ```
+These didn't appear to work, which I only noticed after creating the configs. Oh well.
 
-Which means that I now have dhcpd installed on both. Hooray! The next step is configuration of dhcpd to do two things:
+### What exactly is "Redundant DHCP" anyways?
+
+This is the next step. There are two distinct functions that both dhcp1-sentinels and dhcp2-sentinels must do in order to work properly:
 
 1. Cover the range 172.16.1.100 to 172.16.1.150
 2. Perform DHCP failover
 
-The latter is the mechanism by which DHCP incorporates redundancy.
+The latter requirement is the mechanism by which DHCP incorporates redundancy.
+
+Now, as per Jeremy Pavlov's article for _YourLinuxGuy.com_ titled "How do I set up DHCP failover?" states, there has to be two configuration files: The main one will perform something called "DHCP failover", and the second configuration file must contain the rest of the dhcpd configuration. This is to ensure that the failover process _always_ happens before doing anything else.
+
+I will base the main configuration file off of the _YourLinuxGuy.com article_. I've put the text of the `dhcp.conf` files for both VMs below. The secondary config has been renamed to `dhcpd.conf.master` to `dhcp.conf.range` for my purposes, since that's more accurate to what it's actually doing anyways. I'll draw upon the Redhat documentation for `dhcp.conf.range`.
+
+These files were created as follows (on both machines):
+
+```bash
+cd /etc/dhcp/
+sudo nano dhcp.conf
+sudo nano dhcp.conf.range
+```
+
+### dhcpd.conf on dhcp1-sentinels
+
+```
+failover peer "sentinels"
+{
+primary;
+address 172.16.1.10;
+port 847;
+peer address 172.16.1.11;
+peer port 647;
+max-response-delay 180;
+mclt 1800;
+split 128;
+load balance max seconds 3;
+}
+# Range info in dhcpd.conf.range
+include "/etc/dhcp/dhcpd.conf.range";
+```
+
+### dhcpd.conf on dhcp2-sentinels
+
+```
+failover peer "sentinels"
+{
+secondary;
+address 172.16.1.11;
+port 647;
+peer address 172.16.1.10;
+peer port 847;
+max-response-delay 180;
+load balance max seconds 3;
+}
+# Range info in dhcpd.conf.range
+include "/etc/dhcp/dhcpd.conf.range";
+```
+
+### dhcpd.conf.range on both VMs
+
+```
+default-lease-time 600;
+max-lease-time 7200;
+option subnet-mask 255.255.255.0;
+option broadcast-address 172.16.1.255;
+option routers 172.16.1.2;
+option domain-name-servers 172.16.1.12, 172.16.1.13;
+option domain-search "sentinels.local";
+subnet 172.16.1.0 netmask 255.255.255.0 {
+   range 172.16.1.100 172.16.1.150;
+}
+```
+
+### Enabling and starting dhcpd
+
+To guarantee that everything works fine before restarting dhcpd, I ran the following commands on both machines:
+
+```bash
+sudo mkdir /var/lib/dhcpd/
+sudo touch /var/lib/dhcpd/dhcpd.leases
+```
+
+The next step was to start and enable dhcpd by running the following commands on both machines:
+
+```bash
+sudo systemctl enable dhcpd.service
+sudo systemctl start dhcpd.service
+```
+
+These commands didn't work, alerting me to the fact that dhcpd did not actually install. I have to do some digging to find out how I can install this. How wonderful.
 
 Work in progress.
