@@ -284,7 +284,7 @@ This series of commands created my named local admin, gave it sudo permissions (
 
 Now it's time to install DHCP (and harden SSH).
 
-### Installation of DHCP
+### First Attempt at Installation of DHCP
 
 Sources for this subsection:
 
@@ -394,3 +394,80 @@ sudo systemctl start dhcpd.service
 These last two commands didn't work, alerting me to the fact that dhcpd did not actually install. I have to do some digging to find out how I can install this. How wonderful.
 
 Work in progress.
+
+### Second Attempt at Installing DHCP
+
+I found some new sources to use in combination with my previous sources:
+
+* https://www.linuxquestions.org/questions/linux-newbie-8/install-dhcp-4175703340/
+* https://computingforgeeks.com/install-and-configure-dhcp-server-on-centos-rhel-linux/
+
+Now that I know that there is a problem, I started digging into the issue by researching it. On a thread on LinuxQuestions.org about the exact issue I ran into, I found Josphat Mutal's article on installing DHCP for _Computing for Geeks_: The `dhcp` package nearly every guide that I could find cited _does not exist_ in the repositories for yum and dnf that CentOS uses. Instead, the name of the package is actually `dhcp-server`.
+
+I therefore ran the following command on both dhcp1-sentinels and dhcp2-sentinels:
+
+```bash
+sudo dnf install -y dhcp-server
+```
+
+Problem solved. It didn't overwrite any of my custom configs, so hooray! I re-ran the following commands on dhcp1-sentinels:
+
+```bash
+sudo systemctl enable dhcpd.service
+sudo systemctl restart dhcpd.service
+```
+
+Only for an issue to show up. I ran `journalctl -xe` to find the error below bringing up a "referring pool". 
+
+![WhatAreReferringPools](https://github.com/user-attachments/assets/672c1fb2-6fa9-4a87-8ffa-489d40d937d1)
+
+Jeremy Pavlov's guide does mention this, and gives the syntax for a pool in Pavlov's `dhcp.conf.master` (which corresponds to my `dhcp.conf.range` thing). I've put the relevant excerpt of Pavlov's file below:
+
+```bash
+subnet 192.168.1.0 netmask 255.255.255.0
+{
+pool
+{
+failover peer "yourlinuxguy";
+deny dynamic bootp clients;
+range 192.168.1.50 192.168.1.100;
+}
+}
+```
+
+I then used `sudo nano /etc/dhcp/dhcp.conf.range` to change its contents on both machines to the following:
+
+```bash
+
+default-lease-time 600;
+max-lease-time 7200;
+option subnet-mask 255.255.255.0;
+option broadcast-address 172.16.1.255;
+option routers 172.16.1.2;
+option domain-name-servers 172.16.1.12, 172.16.1.13;
+option domain-search "sentinels.local";
+subnet 172.16.1.0 netmask 255.255.255.0 {
+pool
+{
+failover peer "sentinels";
+deny dynamic bootp clients;
+range 172.16.1.100 172.16.1.150;
+}
+}
+```
+
+I then re-ran the systemctl commands for a third time on both machines:
+
+
+```bash
+sudo systemctl enable dhcpd.service
+sudo systemctl restart dhcpd.service
+```
+
+In doing so, I caught some typos that I made in `dhcp.conf` on dhcp2-sentinels, which I fixed, and then re-ran `sudo systemctl restart dhcpd.service` on dhcp2-sentinels. I was able to find where I made the typo by looking for the details of the error using `journalctl -xe`.
+
+I checked to make sure everything was running after this using `sudo systemctl status dhcpd.service`. Both showed that dhcpd is running with no errors on both machines, so I consider DHCP to be fully installed and configured at this point.
+
+## Configuring the Workstations to use DHCP
+
+...
