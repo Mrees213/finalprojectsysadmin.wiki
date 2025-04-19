@@ -468,6 +468,19 @@ In doing so, I caught some typos that I made in `dhcp.conf` on dhcp2-sentinels, 
 
 I checked to make sure everything was running after this using `sudo systemctl status dhcpd.service`. Both showed that dhcpd is running with no errors on both machines, so I consider DHCP to be fully installed and configured at this point.
 
-## Configuring the Workstations to use DHCP
+However, when I tried giving the workstations DHCP addresses, it didn't work, and DHCP's logs showed this:
 
-...
+![dhcpdiscover_notresponding](https://github.com/user-attachments/assets/6f35c89a-c38e-421a-8538-d9e109d38afc)
+
+In other words, DHCPDISCOVER was not working for some reason. I checked the _Computing for Geeks_ article and found that I missed the firewall configuration step. I ran the following commands on both VMs, copied from that aforementioned article:
+
+```bash
+sudo firewall-cmd --add-service=dhcp --permanent 
+sudo firewall-cmd --reload
+```
+
+This still didn't fix the problem. The workstations had no DNS or IP, and I don't have any clues on how to fix this yet. Work in Progress.
+
+### Configuring the Workstations to use DHCP
+
+I logged into both w1-sentinels and w2-sentinels as my domain admin account. I first right-clicked on the ![network_icon](https://github.com/user-attachments/assets/bb63341b-126e-451a-8f69-070733ce182e) icon and clicked `Open Network & Internet Settings`. From there, I went into `Change adapter options` and right-clicked `Ethernet0`. Under `Properties > Internet Protocol Version 4 (TCP/IPv4) > Properties`, I checked `Obtain an IP address automatically` and `Obtain DNS server addresses automatically`.
