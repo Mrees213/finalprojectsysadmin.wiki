@@ -479,8 +479,23 @@ sudo firewall-cmd --add-service=dhcp --permanent
 sudo firewall-cmd --reload
 ```
 
-This still didn't fix the problem. The workstations had no DNS or IP, and I don't have any clues on how to fix this yet. Work in Progress.
+This still didn't fix the problem. The workstations had no DNS or IP, so I went troubleshooting.
 
 ### Configuring the Workstations to use DHCP
 
 I logged into both w1-sentinels and w2-sentinels as my domain admin account. I first right-clicked on the ![network_icon](https://github.com/user-attachments/assets/bb63341b-126e-451a-8f69-070733ce182e) icon and clicked `Open Network & Internet Settings`. From there, I went into `Change adapter options` and right-clicked `Ethernet0`. Under `Properties > Internet Protocol Version 4 (TCP/IPv4) > Properties`, I checked `Obtain an IP address automatically` and `Obtain DNS server addresses automatically`.
+
+### Troubleshooting DHCP
+
+I decided to look up the error, and here is what I found.
+
+There were two sources in English that I found that served as general guides to troubleshooting DHCP. However, they don't mention the specific error I'm dealing with, so they'd be hard to use.
+
+Sources in English:
+
+* https://community.fortinet.com/t5/FortiNAC/Technical-Tip-DHCP-service-running-but-isolated-hosts-do-not-get/ta-p/196090
+* https://www.redhat.com/en/blog/troubleshoot-network-dhcp-configuration
+
+The process of troubleshooting dhcpd when this particular error occurs is... _complicated_. The process of troubleshooting is ridiculously difficult. I have struggled to find English-language articles on this particular error.
+
+This section is under construction. Work in progress.
