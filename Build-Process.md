@@ -540,6 +540,17 @@ Okay, so now we have a way of knowing which words mean what. Here's my translati
 >
 > After that, restart the dhcpd service.
 
-In short, I have to turn on the ports that I've listed in my own dhcpd configs.
+In short, I have to turn on the ports that I've listed in my own dhcpd configs. These ports are 847/tcp and 647/tcp. The commands I ran on both dhcp1-sentinels and dhcp2-sentinels as my named domain admin are as follows:
 
-This section is under construction. Work in progress.
+```bash
+sudo -i
+firewall-cmd --add-port=647/tcp --permanent
+firewall-cmd --add-port=847/tcp --permanent
+firewall-cmd --reload
+systemctl restart dhcpd.service
+exit
+```
+
+In other words, I elevated myself to a root shell on both machines, then unblocked both of the ports associated with my configuration, then reloaded the firewall config, then restarted dhcpd, and finally exited the root shell.
+
+The result? When I turned w1-sentinels and w2-sentinels on, they now had their IP addresses assigned by the DHCP servers instead of using APIPA!
