@@ -520,7 +520,7 @@ The original post largely shows configuration files and logs similar to the ones
 
 I've put some word breaks in and gloss all of the lemmas, save for common particles, inflections, and forms of する (to do) and です (formal copula). Words are separated by spaces, and distinct morphemes within a word are separated by interpuncts. Also note that I am not fluent in Japanese: Even though I know some of that language, 私は日本語を上手ではない。I am using [Jisho](https://jisho.org/) to look up each word individually, then linking to that word's page on Jisho to show the translation of that word.　
 
-> [私](https://jisho.org/word/%E7%A7%81)・は　[以前](https://jisho.org/search/%E4%BB%A5%E5%89%8D)・に　[この](https://jisho.org/word/%E6%AD%A4%E3%81%AE)　[問題](https://jisho.org/word/%E5%95%8F%E9%A1%8C)・に　[遭遇](https://jisho.org/word/%E9%81%AD%E9%81%87)・しました。[私](https://jisho.org/word/%E7%A7%81)・[にとって](https://jisho.org/word/%E3%81%AB%E5%8F%96%E3%81%A3%E3%81%A6)・は、　[両方](https://jisho.org/word/%E4%B8%A1%E6%96%B9)・の　[サーバー](https://jisho.org/word/%E3%82%B5%E3%83%BC%E3%83%90)・の　[ポート](https://jisho.org/word/%E3%83%9D%E3%83%BC%E3%83%88)・647/tcp・を　[ブロック](https://jisho.org/word/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF)・する　# [ファイアウォール](https://jisho.org/word/%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%AB)　でした。[各](https://jisho.org/word/%E5%90%84)・[サーバー](https://jisho.org/word/%E3%82%B5%E3%83%BC%E3%83%90)・で　[以下](https://jisho.org/word/%E4%BB%A5%E4%B8%8B)・を　[実行](https://jisho.org/word/%E5%AE%9F%E8%A1%8C)・した　[ところ](https://jisho.org/word/%E6%89%80)、　[問題](https://jisho.org/word/%E5%95%8F%E9%A1%8C)・は　[解決](https://jisho.org/word/%E8%A7%A3%E6%B1%BA)・しました。
+> [私](https://jisho.org/word/%E7%A7%81)・は　[以前](https://jisho.org/search/%E4%BB%A5%E5%89%8D)・に　[この](https://jisho.org/word/%E6%AD%A4%E3%81%AE)　[問題](https://jisho.org/word/%E5%95%8F%E9%A1%8C)・に　[遭遇](https://jisho.org/word/%E9%81%AD%E9%81%87)・しました。[私](https://jisho.org/word/%E7%A7%81)・[にとって](https://jisho.org/word/%E3%81%AB%E5%8F%96%E3%81%A3%E3%81%A6)・は、　[両方](https://jisho.org/word/%E4%B8%A1%E6%96%B9)・の　[サーバー](https://jisho.org/word/%E3%82%B5%E3%83%BC%E3%83%90)・の　[ポート](https://jisho.org/word/%E3%83%9D%E3%83%BC%E3%83%88)・647/tcp・を　[ブロック](https://jisho.org/word/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF)・する　[ファイアウォール](https://jisho.org/word/%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%AB)　でした。[各](https://jisho.org/word/%E5%90%84)・[サーバー](https://jisho.org/word/%E3%82%B5%E3%83%BC%E3%83%90)・で　[以下](https://jisho.org/word/%E4%BB%A5%E4%B8%8B)・を　[実行](https://jisho.org/word/%E5%AE%9F%E8%A1%8C)・した　[ところ](https://jisho.org/word/%E6%89%80)、　[問題](https://jisho.org/word/%E5%95%8F%E9%A1%8C)・は　[解決](https://jisho.org/word/%E8%A7%A3%E6%B1%BA)・しました。
 > 
 > ```bash
 > firewall-cmd --add-port=647/tcp --permanent
@@ -529,7 +529,17 @@ I've put some word breaks in and gloss all of the lemmas, save for common partic
 >
 > [その後](https://jisho.org/search/%E3%81%9D%E3%81%AE%E5%BE%8C)、　dhcpd・[サービス](https://jisho.org/word/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9)・を　[再起動](https://jisho.org/word/%E5%86%8D%E8%B5%B7%E5%8B%95)・します。
 
-Okay, so now we have a way of knowing which words mean what.
+Okay, so now we have a way of knowing which words mean what. Here's my translation (again, relying on Jisho to know what the words mean):
 
+> I've previously ran into this question myself. As far as I'm concerned, the firewall blocked port 647/tcp on both servers. On each server, run the following:
+>
+> ```bash
+> firewall-cmd --add-port=647/tcp --permanent
+> firewall-cmd --reload
+> ```
+>
+> After that, restart the dhcpd service.
+
+In short, I have to turn on the ports that I've listed in my own dhcpd configs.
 
 This section is under construction. Work in progress.
