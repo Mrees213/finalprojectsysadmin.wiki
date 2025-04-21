@@ -496,6 +496,40 @@ Sources in English:
 * https://community.fortinet.com/t5/FortiNAC/Technical-Tip-DHCP-service-running-but-isolated-hosts-do-not-get/ta-p/196090
 * https://www.redhat.com/en/blog/troubleshoot-network-dhcp-configuration
 
-The process of troubleshooting dhcpd when this particular error occurs is... _complicated_. The process of troubleshooting is ridiculously difficult. I have struggled to find English-language articles on this particular error.
+The process of troubleshooting dhcpd when this particular error occurs is... _complicated_. The process of troubleshooting is ridiculously difficult. I have struggled to find English-language articles on this particular error. However, I've been studying Japanese for some time now, and there were two sources in Japanese that _appear_ to provide possible solutions:
+
+* https://www.web-dev-qa-db-ja.com/ja/linux/iscdhcp%E3%81%8C%E3%83%94%E3%82%A2%E9%96%93%E3%81%AE%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%AE%E5%90%8C%E6%9C%9F%E3%81%AB%E5%A4%B1%E6%95%97%E3%81%99%E3%82%8B/960519804/
+* https://kawawa.hatenablog.com/entry/2020/12/11/160511
+
+While these pages are in fairly advanced Japanese (and hence I will be using the online English-Japanese dictionary [Jisho](https://jisho.org/) to look up words where necessary), I can try to make some sense of them.
+
+Let's start with the more promising of the two:
+
+#### 「ISCDHCPがピア間のリースの同期に失敗する」on web-dev-qa-db-ja.com
+
+The original post largely shows configuration files and logs similar to the ones I used. The part I care about here is written by "Zeke Uveges", who wrote the following in Japanese:
+
+> 私は以前にこの問題に遭遇しました。私にとっては、両方のサーバーのポート647/tcpをブロックするファイアウォールでした。各サーバーで以下を実行したところ、問題は解決しました。
+> 
+> ```bash
+> firewall-cmd --add-port=647/tcp --permanent
+> firewall-cmd --reload
+> ```
+> 
+> その後、dhcpdサービスを再起動します。
+
+I've put some word breaks in and gloss all of the lemmas, save for common particles, inflections, and forms of する, だ, and です. Words are separated by spaces, and distinct morphemes within a word are separated by interpuncts. Also note that I am not fluent in Japanese: Even though I know some of that language, 私は日本語を上手ではない。I am using [Jisho](https://jisho.org/) to look up each word individually, then linking to that word's page on Jisho to show the translation of that word.　
+
+> [私](https://jisho.org/word/%E7%A7%81)・は　[以前](https://jisho.org/search/%E4%BB%A5%E5%89%8D)・に　[この](https://jisho.org/word/%E6%AD%A4%E3%81%AE)　[問題](https://jisho.org/word/%E5%95%8F%E9%A1%8C)・に　[遭遇](https://jisho.org/word/%E9%81%AD%E9%81%87)・しました。[私](https://jisho.org/word/%E7%A7%81)・[にとって](https://jisho.org/word/%E3%81%AB%E5%8F%96%E3%81%A3%E3%81%A6)・は、　[両方](https://jisho.org/word/%E4%B8%A1%E6%96%B9)・の　[サーバー](https://jisho.org/word/%E3%82%B5%E3%83%BC%E3%83%90)・の　[ポート](https://jisho.org/word/%E3%83%9D%E3%83%BC%E3%83%88)・647/tcp・を　[ブロック](https://jisho.org/word/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF)・する　# [ファイアウォール](https://jisho.org/word/%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%AB)　でした。[各](https://jisho.org/word/%E5%90%84)・[サーバー](https://jisho.org/word/%E3%82%B5%E3%83%BC%E3%83%90)・で　[以下](https://jisho.org/word/%E4%BB%A5%E4%B8%8B)・を　[実行](https://jisho.org/word/%E5%AE%9F%E8%A1%8C)・した　[ところ](https://jisho.org/word/%E6%89%80)、　[問題](https://jisho.org/word/%E5%95%8F%E9%A1%8C)・は　[解決](https://jisho.org/word/%E8%A7%A3%E6%B1%BA)・しました。
+> 
+> ```bash
+> firewall-cmd --add-port=647/tcp --permanent
+> firewall-cmd --reload
+> ```
+>
+> [その後](https://jisho.org/search/%E3%81%9D%E3%81%AE%E5%BE%8C)、　dhcpd・[サービス](https://jisho.org/word/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9)・を　[再起動](https://jisho.org/word/%E5%86%8D%E8%B5%B7%E5%8B%95)・します。
+
+Okay, so now we have glosses.
+
 
 This section is under construction. Work in progress.
