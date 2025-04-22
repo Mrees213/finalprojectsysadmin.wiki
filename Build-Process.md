@@ -569,4 +569,14 @@ Yep. Someone removed dc1-sentinels and dc2-sentinels from the list of managed se
 
 ![winRM_issue](https://github.com/user-attachments/assets/fbcc03e2-b646-4678-b296-9cbd2896389b)
 
-This was not good. WinRM is how Server Manager works: No WinRM means Server Manager does not work. I now have to figure out how to fix this, if it is even fixable at all.
+This was not good. WinRM is how Server Manager works: No WinRM means Server Manager does not work. I now have to figure out how to fix this, if it is even fixable at all. But I have to (at least) give this a try.
+
+### Troubleshooting WinRM
+
+Without WinRM installed, it's not possible to manage the servers using Server Manager. My first order of business is troubleshooting WinRM. I found three ancient guides on how to troubleshoot this from 2015:
+
+* https://www.hurryupandwait.io/blog/understanding-and-troubleshooting-winrm-connection-and-authentication-a-thrill-seekers-guide-to-adventure
+* https://devblogs.microsoft.com/scripting/troubleshoot-winrm-with-powershellpart-1/
+* https://devblogs.microsoft.com/scripting/troubleshooting-winrm-with-powershellpart-2/
+
+I'll look for other sources soon. Work in Progress.
