@@ -554,3 +554,19 @@ exit
 In other words, I elevated myself to a root shell on both machines, then unblocked both of the ports associated with my configuration, then reloaded the firewall config, then restarted dhcpd, and finally exited the root shell.
 
 The result? When I turned w1-sentinels and w2-sentinels on, they now had their IP addresses assigned by the DHCP servers instead of using APIPA!
+
+## Fixing Ansible - done by Daniel Milliren
+
+Well, after doing all of my work for the DHCP servers, Derek informed me that he couldn't get Ansible working and that he was going "backwards" in his progress on setting up SSH. When I checked, he had been trying to passwordless SSH into the _domain controllers_ via `ssh-copy-id` and installed WinRM on both domain controllers. In short, Derek did not figure out how to fix SSH by Monday.
+
+I now have to _fix_ the mess that he made in trying to set up SSH for mgmt2-sentinels.
+
+The first problem was that name resolution was broken, despite util having been **_joined to Active Directory_**, meaning that this shouldn't be a problem. I checked Server Manager on Apr. 22, and this is what I found:
+
+![WHERE ARE THE SERVERS](https://github.com/user-attachments/assets/6d17ce09-5cf9-4abb-a2e4-767adf4f7741)
+
+Yep. Someone removed dc1-sentinels and dc2-sentinels from the list of managed servers. At this point, I asked my team why this was happening over chat, and I added the servers back, only to see this:
+
+![winRM_issue](https://github.com/user-attachments/assets/fbcc03e2-b646-4678-b296-9cbd2896389b)
+
+This was not good. WinRM is how Server Manager works: No WinRM means Server Manager does not work. I now have to figure out how to fix this, if it is even fixable at all.
