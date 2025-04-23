@@ -579,4 +579,23 @@ Without WinRM installed, it's not possible to manage the servers using Server Ma
 * https://devblogs.microsoft.com/scripting/troubleshoot-winrm-with-powershellpart-1/
 * https://devblogs.microsoft.com/scripting/troubleshooting-winrm-with-powershellpart-2/
 
-I'll look for other sources soon. Work in Progress.
+Let's see what options I have here:
+
+Doctor Scripto's blog posts under Microsoft Dev Blogs give the following set of diagnostic commands for PowerShell:
+
+```powershell
+Get-WinEvent -ListLog *winrm*
+winrm id
+Get-Service winrm
+sc.exe query winrm
+```
+
+Their results on dc1-sentinels are as follows:
+
+![winrm_dc1_tests](https://github.com/user-attachments/assets/a46996d2-a337-4564-acdf-6bc0d5de184c)
+
+And on dc2-sentinels:
+
+![winrm_dc2_tests](https://github.com/user-attachments/assets/14040562-04bc-4583-b795-3704a7820824)
+
+Or in other words, these diagnostic commands showed no signs, but the Server Manager was still displaying the red warnings from before. Work in progress.
