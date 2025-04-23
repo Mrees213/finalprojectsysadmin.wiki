@@ -600,3 +600,14 @@ And on dc2-sentinels:
 ![winrm_dc2_tests](https://github.com/user-attachments/assets/14040562-04bc-4583-b795-3704a7820824)
 
 Or in other words, these diagnostic commands showed no signs, but the Server Manager was still displaying the red warnings from before. Work in progress.
+
+I looked for a source on reinstalling WinRM and found this:
+
+* https://learn.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management
+
+As it turns out, reinstallation was not necessary. The first fix the _Microsoft Learn_ article proposed was using the command `winrm qc` to reconfigure WinRM. The results were as follows:
+
+![winrm_qc](https://github.com/user-attachments/assets/c17da662-05b1-4005-bafd-08984c0d5e06)
+
+What this means was that WinRM's listener was disabled. The `winrm qc` command re-enabled it, allowing us to regain working DNS and remote management from mgmt1-sentinels.
+
