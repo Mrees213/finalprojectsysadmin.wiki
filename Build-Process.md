@@ -677,4 +677,24 @@ ssh-copy-id dhcp2-sentinels
 
 And boom! SSH keys are now added to the linux machines.
 
+## Setting up SSH into Windows Hosts - Done by Daniel Milliren
+
+Windows has a number of important considerations: The way SSH works on Windows involves some light registry manipulation. Unfortunately, even that becomes supremely annoying under the right circumstances. The sources I used are as follows:
+
+* https://www.lifewire.com/hkey-local-machine-2625902
+* https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-itemproperty?view=powershell-7.5
+* https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-itemproperty?view=powershell-7.5
+
+To install SSH onto mgmt1-sentinels, I ran the following in an admin shell:
+
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+```
+
+The problem is that it resulted in this error:
+
+![OpenSSH_Install_issue](https://github.com/user-attachments/assets/e285b361-3d14-48ca-bbb9-6e8601c5d6da)
+
+I have to research how to fix this.
+
 Work in Progress.
