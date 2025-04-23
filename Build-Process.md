@@ -717,6 +717,28 @@ The PowerShell instructions obviously weren't working, so I chose the GUI instru
 
 3. Click `OpenSSH Server` and then click `Install`.
 
-This also didn't work.
+This also didn't work. I looked for a source, and I found this:
+
+* https://answers.microsoft.com/en-us/windows/forum/all/the-service-cannot-be-started-either-because-it-is/edcdfb14-5f76-e011-8dfc-68b599b31bf5
+
+This thread explains that the solution is as follows:
+
+1. Open services.msc.
+
+2. Scroll down to `Windows Installer` once the window opens.
+
+3. Right-click `Windows Installer` and click `Start`.
+
+This started the Windows Installer service, which was stopped. This didn't work, though. The thread proposed three other options as well. The first of these was proposed by linking to an article explaining some tricks to get updates to install properly:
+
+* https://learn.microsoft.com/en-us/previous-versions/troubleshoot/windows-server/cannot-install-updates-programs
+
+This article details a number of methods for fixing this kind of error. First, I tried running the following in cmd.exe to fix the issue:
+
+```
+ren %systemroot%\system32\catroot2\Edb.log *.tst
+```
+
+The file in question did not exist, so that option didn't work.
 
 Work in Progress.
