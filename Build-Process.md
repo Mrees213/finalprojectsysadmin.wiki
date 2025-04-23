@@ -695,6 +695,16 @@ The problem is that it resulted in this error:
 
 ![OpenSSH_Install_issue](https://github.com/user-attachments/assets/e285b361-3d14-48ca-bbb9-6e8601c5d6da)
 
-I have to research how to fix this.
+As it turns out, Derek already ran this command without this error on mgmt1-sentinels, which makes sense. Let's try the next couple commands:
+
+```powershell
+Start-Service sshd
+```
+
+And the results are in...
+
+![sshd_missing](https://github.com/user-attachments/assets/fb6c4030-7577-4e5d-875f-53dc179fcc4d)
+
+Well, looks like there's more to fix.
 
 Work in Progress.
