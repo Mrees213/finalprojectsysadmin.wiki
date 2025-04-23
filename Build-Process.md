@@ -637,4 +637,44 @@ sudo systemctl restart system-networkd
 
 Neither systemctl command worked, so we restarted mgmt2-sentinels afterwards to restart all of the services.
 
+On util, we ran the following commands as root to set up util's ansible account:
+
+```bash
+adduser ansible
+usermod -aG wheel ansible
+passwd ansible
+```
+
+I then created the file `/etc/sudoers.d/sys265` and set it to read as follows:
+
+```
+ansible    ALL=(ALL)    NOPASSWD: ALL
+```
+
+## Testing mgmt2-sentinels and setting SSH up - Done by Daniel Milliren
+
+Source:
+
+* https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+
+I started this by creating an ssh key as per Github's documentation, and then added it to the ssh-agent and did ssh-copy-id:
+
+```bash
+ssh-keygen -t rsa -b 4096 -C "daniel.milliren-adm@sentinels.local"
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_rsa
+ssh-copy-id util
+```
+
+This copied a new RSA key to util. Afterwards, I created ansible accounts on dhcp1-sentinels and dhcp2-sentinels so that they can be managed remotely as well, using the same method as was listed for util.
+
+After that, I ran the following commands:
+
+```bash
+ssh-copy-id dhcp1-sentinels
+ssh-copy-id dhcp2-sentinels
+```
+
+And boom! SSH keys are now added to the linux machines.
+
 Work in Progress.
