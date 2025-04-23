@@ -651,7 +651,7 @@ I then created the file `/etc/sudoers.d/sys265` and set it to read as follows:
 ansible    ALL=(ALL)    NOPASSWD: ALL
 ```
 
-## Setting up SSH - Done by Daniel Milliren
+## Setting up SSH on Linux - Done by Daniel Milliren
 
 Source:
 
