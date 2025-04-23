@@ -705,6 +705,18 @@ And the results are in...
 
 ![sshd_missing](https://github.com/user-attachments/assets/fb6c4030-7577-4e5d-875f-53dc179fcc4d)
 
-Well, looks like there's more to fix.
+Well, looks like there's more to fix. SSH's installation instructions for Windows Server 2019 are linked below:
+
+* https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse?tabs=gui&pivots=windows-server-2019
+
+The PowerShell instructions obviously weren't working, so I chose the GUI instructions:
+
+1. Find the `Manage optional features` menu (by searching for it in the Start Menu's searchbar).
+
+2. Click `Add a Feature`.
+
+3. Click `OpenSSH Server` and then click `Install`.
+
+This also didn't work.
 
 Work in Progress.
