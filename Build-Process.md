@@ -578,6 +578,7 @@ Without WinRM installed, it's not possible to manage the servers using Server Ma
 * https://www.hurryupandwait.io/blog/understanding-and-troubleshooting-winrm-connection-and-authentication-a-thrill-seekers-guide-to-adventure
 * https://devblogs.microsoft.com/scripting/troubleshoot-winrm-with-powershellpart-1/
 * https://devblogs.microsoft.com/scripting/troubleshooting-winrm-with-powershellpart-2/
+* https://pitstop.manageengine.com/portal/en/kb/articles/troubleshooting-winrm-errors#Error_WinRM_cannot_complete_the_operation_Verify_that_the_specified_computer_name_is_valid_that_the_computer_is_accessible_over_the_network_and_that_a_firewall_exception_for_the_WinRM_service_is_enabled_and_allows_access_from_this_computer
 
 Let's see what options I have here:
 
