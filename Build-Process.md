@@ -8,6 +8,8 @@ NOTE: Hostnames are set as per their _lowercase_ abbreviation + `-sentinels`. Fo
 
 These machines were cited by the part before the dash, but after this point, I will describe the full hostname and how it was set.
 
+Except for util, whose hostname is just `util`.
+
 # Milestone 1
 
 ## IP Addresses and Local Users - done by Daniel Milliren
@@ -611,3 +613,28 @@ As it turns out, reinstallation was not necessary. The first fix the _Microsoft 
 
 What this means was that WinRM's listener was disabled. The `winrm qc` command re-enabled it, allowing us to regain working DNS and remote management from mgmt1-sentinels.
 
+## Fixing mgmt2-sentinels - Done by Daniel Milliren and Morgan Rees
+
+We logged in as the ansible user on mgmt2-sentinels and started work on identifying and fixing the issues with DNS (as mgmt2-sentinels continued being unable to ping util by its hostname, but mgmt1-sentinels _is_ able to ping util by its hostname.
+
+Daniel grabbed two sources to look for:
+
+* https://vitux.com/how-to-configure-networking-with-netplan-on-ubuntu/ - This is the source Daniel used when learning how to set up Netplan earlier in the semester.
+* https://netplan.readthedocs.io/en/latest/netplan-yaml/ - Contains information on Netplan search domains.
+
+Using these sources, we identified the problem as being due to the lack of a search domain. We changed the netplan YAML to the following:
+
+![netplan](https://github.com/user-attachments/assets/1ca99be9-e76c-4b44-91ae-0e0ac01d4534)
+
+We ran the following two commands after this:
+
+```bash
+sudo netplan try
+sudo netplan apply
+sudo systemctl restart network-manager
+sudo systemctl restart system-networkd
+```
+
+Neither systemctl command worked, so we restarted mgmt2-sentinels afterwards to restart all of the services.
+
+Work in Progress.
