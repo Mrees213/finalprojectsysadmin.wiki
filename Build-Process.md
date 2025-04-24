@@ -741,13 +741,45 @@ ren %systemroot%\system32\catroot2\Edb.log *.tst
 
 The file in question did not exist, so that option didn't work.
 
+One option that looks promising is the PowerShell command `Enable-WindowsOptionalFeature`, whose documentation is linked below:
+
+* https://learn.microsoft.com/en-us/powershell/module/dism/enable-windowsoptionalfeature?view=windowsserver2025-ps
+
+In this case, I ran the following command:
+
+```powershell
+Enable-WindowsOptionalFeature -Online -FeatureName OpenSSH.Server~~~~0.0.1.0 -All
+```
+
+Nothing. I tried similar FeatureName options like `OpenSSH` and I couldn't get it to work either.
+
+I looked further into it and found this article:
+
+* https://thegeekpage.com/services-error-1058-the-service-cannot-be-started/
+
+First, it's back to services.msc. I find the following service and set its startup type from `Disabled` to `Automatic`.
+
+![OpenSSH_Authentication_Agent](https://github.com/user-attachments/assets/9bd82ff4-615a-4512-94c2-9559554d52dc)
+
+After this, I hit `Apply` and then `Start`.
+
+The original Add-WindowsCapability command still didn't work, so I decided to see if I could SSH in now that the OpenSSH Authentication Agent is running, but that didn't work.
+
+The next option the article provides is to check the Windows Registry. How fun. I opened **regedit** and went into `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services`. The relevant service's internal name, according to services.msc, is `ssh-agent`. The `Start` value is set to 2, which is what it's supposed to be set to, and the `DependOnService` value is missing. Oh well.
+
+The third option in the article is to open Run and use that to run `ms-settings:troubleshoot`, click on the `Windows Update` option, and then click `Run the troubleshooter`. I followed those steps and had to wait as the troubleshooter ran. Upon completion of the troubleshooter's scanning process, I clikced `View detailed information`, which showed that some Windows Update issues were resolved. I clicked `Next` to return back to the summary of the results and then `Close the troubleshooter`.
+
+After all of that, I ran that first command again:
+
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+```
+
+The result is as follows:
+
+![hooray_it_installed](https://github.com/user-attachments/assets/899468e8-3270-4937-9c13-4ab1434779b3)
+
 Work in Progress.
-
-
-
-
-
-
 
 # 🐳 Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
 
