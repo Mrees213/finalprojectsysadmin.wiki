@@ -797,9 +797,19 @@ This fixed the issue.
 
 ![ssh_now_works](https://github.com/user-attachments/assets/3e9b4227-9518-45ce-a8bc-5148a39b8def)
 
-Now I just have to do this for dc1-sentinels and dc2-sentinels.
+Now I just have to do this for dc1-sentinels and dc2-sentinels. Both machines have working SSH, but I need them to default to PowerShell, not cmd.exe.
 
-Work in Progress.
+I repeat the commands as my named admin account on both dc1-sentinels and dc2-sentinels as follows:
+
+```cmd
+powershell
+```
+```powershell
+Set-ItemProperty "HKLM:\SOFTWARE\Microsoft\PowerShell\1\ShellIds" -Name ConsolePrompting -Value $true
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+```
+
+I then restarted both dc1-sentinels and dc2-sentinels to enable these changes to change sshd's behavior to default to PowerShell instead of cmd.exe, because PowerShell is more powerful.
 
 # Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
 
