@@ -779,6 +779,26 @@ The result is as follows:
 
 ![hooray_it_installed](https://github.com/user-attachments/assets/899468e8-3270-4937-9c13-4ab1434779b3)
 
+Now I can continue with the rest of the commands (also run as administrator):
+
+```powershell
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+```
+
+This reset the parts of the registry related to SSH, so I re-ran the following:
+
+```powershell
+Set-ItemProperty "HKLM:\Software\Microsoft\PowerShell\1\ShellIds" -Name ConsolePrompting -Value $true
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+```
+
+This fixed the issue.
+
+![ssh_now_works](https://github.com/user-attachments/assets/3e9b4227-9518-45ce-a8bc-5148a39b8def)
+
+Now I just have to do this for dc1-sentinels and dc2-sentinels.
+
 Work in Progress.
 
 # 🐳 Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
