@@ -811,6 +811,16 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 
 I then restarted both dc1-sentinels and dc2-sentinels to enable these changes to change sshd's behavior to default to PowerShell instead of cmd.exe, because PowerShell is more powerful.
 
+## Ansible Playbook
+
+Now, with all of that out of the way, it's time for me to actually do stuff with Ansible (hopefully).
+
+Sources:
+
+* https://galaxy.ansible.com/ui/
+
+Work in Progress.
+
 # Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
 
 This documentation outlines the steps to configure networking using Netplan, install Docker CE on Ubuntu, and deploy Ghost CMS using SQLite.
