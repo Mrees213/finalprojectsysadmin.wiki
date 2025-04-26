@@ -853,6 +853,32 @@ And boom! I can now write a playbook. I ran `nano nginx_install.yaml` and typed 
       nginx_config_html_demo_template_enable: true
 ```
 
+I saved this text and exited nano. Next, I ran `nano inv.txt` and typed the following:
+
+```
+[windows]
+mgmt1-sentinels
+dc1-sentinels
+dc2-sentinels
+[windows:vars]
+ansible_shell_type=powershell
+
+[linux]
+dhcp1-sentinels
+dhcp2-sentinels
+util
+
+[dhcp]
+dhcp1-sentinels
+dhcp2-sentinels
+
+[dc]
+dc1-sentinels
+dc2-sentinels
+[dc:vars]
+ansible_shell_type=powershell
+```
+
 Work in Progress.
 
 # Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
