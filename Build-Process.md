@@ -818,6 +818,21 @@ Now, with all of that out of the way, it's time for me to actually do stuff with
 Sources:
 
 * https://galaxy.ansible.com/ui/
+  * https://galaxy.ansible.com/ui/standalone/roles/nginxinc/nginx_unit/documentation/
+  * https://galaxy.ansible.com/ui/standalone/roles/nginxinc/nginx_config/documentation/
+
+I looked for a simple server that works on CentOS 7, and I have found it: NGINX actually has _official_ roles, which I didn't initially know. I then ran the following commands from /home/ansible as the ansible user:
+
+```bash
+mkdir playbook
+cd playbook
+ansible-galaxy collection install ansible.posix
+ansible-galaxy collection install community.general
+ansible-galaxy install nginxinc.nginx_unit
+ansible-galaxy install nginxinc.nginx_config
+```
+
+And boom! I can now write a playbook.
 
 Work in Progress.
 
