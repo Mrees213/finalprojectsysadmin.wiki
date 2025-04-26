@@ -820,6 +820,7 @@ Sources:
 * https://galaxy.ansible.com/ui/
   * https://galaxy.ansible.com/ui/standalone/roles/nginxinc/nginx_unit/documentation/
   * https://galaxy.ansible.com/ui/standalone/roles/nginxinc/nginx_config/documentation/
+* https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html
 
 I looked for a simple server that works on CentOS 7, and I have found it: NGINX actually has _official_ roles, which I didn't initially know. I then ran the following commands from /home/ansible as the ansible user:
 
@@ -832,7 +833,25 @@ ansible-galaxy install nginxinc.nginx_unit
 ansible-galaxy install nginxinc.nginx_config
 ```
 
-And boom! I can now write a playbook.
+And boom! I can now write a playbook. I ran `nano nginx_install.yaml` and typed the following:
+
+```yaml
+---
+- name: Install NGINX on util
+  hosts: util
+  become: true
+  tasks:
+  - name: Install NGINX
+    nginxinc.nginx_unit:
+
+- name: Configure NGINX on util
+  hosts: util
+  become: true
+  tasks:
+  - name: Enable Dynamic Templates
+    nginxinc.nginx_config:
+      nginx_config_html_demo_template_enable: true
+```
 
 Work in Progress.
 
