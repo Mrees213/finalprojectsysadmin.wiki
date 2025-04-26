@@ -879,6 +879,18 @@ dc2-sentinels
 ansible_shell_type=powershell
 ```
 
+Time to test ansible with `ansible linux -a pwd -i inv.txt`. The result is as follows:
+
+![python_issue_linux](https://github.com/user-attachments/assets/428109da-e160-4020-ac66-c05515cffbef)
+
+Uh oh. Someone forgot to install python when setting up Ansible. Don't worry, the command Professor Eastman gave the entire class is here to save us:
+
+```bash
+sudo apt install ansible sshpass python3-paramiko
+```
+
+Except that didn't work. Whoops.
+
 Work in Progress.
 
 # Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
