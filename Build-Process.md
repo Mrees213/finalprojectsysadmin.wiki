@@ -1009,3 +1009,89 @@ Sources:
 * https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfsr-overview
 
 It is time for me to do my part of the last stretch of this project: DFSR, or Distributed File Systems Replication, is the way Windows handles filesystem redundancy over a network (such as the group LAN).
+
+### Networking
+
+First, I configured both machines' networking and hostnames. Their hostnames are dfs1-sentinels and dfs2-sentinels, respectively, set as follows:
+
+#### On dfs1-sentinels:
+
+```cmd
+sconfig
+```
+```
+2) Computer Name
+Enter new computer name: dfs1-sentinels
+```
+
+Cue restart. I logged back in as local admin, since this isn't joined to the domain yet.
+
+```cmd
+sconfig
+```
+```
+8) Network Settings
+```
+I entered `1` to choose the only interface available.
+```
+1) Set Network Adapter Address
+(S)tatic IP
+IP: 172.16.1.20
+Subnet Mask: 255.255.255.0
+Default Gateway: 172.16.1.2
+
+2) Set DNS Servers
+Preferred DNS: 172.16.1.12
+Alternate DNS: 172.16.1.13
+
+4) Return to Main Menu
+```
+This returns back to the sconfig main menu. I did the following:
+```
+1) Domain/Workgroup
+(D)omain
+Domain: sentinels.local
+```
+
+I logged in as a domain admin, and boom! Joined to the domain.
+
+#### On dfs2-sentinels:
+
+```cmd
+sconfig
+```
+```
+2) Computer Name
+Enter new computer name: dfs2-sentinels
+```
+
+Cue restart. I logged back in as local admin, since this isn't joined to the domain yet.
+
+```cmd
+sconfig
+```
+```
+8) Network Settings
+```
+I entered `1` to choose the only interface available.
+```
+1) Set Network Adapter Address
+(S)tatic IP
+IP: 172.16.1.21
+Subnet Mask: 255.255.255.0
+Default Gateway: 172.16.1.2
+
+2) Set DNS Servers
+Preferred DNS: 172.16.1.12
+Alternate DNS: 172.16.1.13
+
+4) Return to Main Menu
+```
+This returns back to the sconfig main menu. I did the following:
+```
+1) Domain/Workgroup
+(D)omain
+Domain: sentinels.local
+```
+
+I logged in as a domain admin, and boom! This is also now joined to the domain.
