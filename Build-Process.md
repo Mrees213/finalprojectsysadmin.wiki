@@ -1007,6 +1007,7 @@ Make Sure Docker starts automatically:
 Sources:
 
 * https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfsr-overview
+* https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview
 
 It is time for me to do my part of the last stretch of this project: DFSR, or Distributed File Systems Replication, is the way Windows handles filesystem redundancy over a network (such as the group LAN).
 
@@ -1095,3 +1096,35 @@ Domain: sentinels.local
 ```
 
 I logged in as a domain admin, and boom! This is also now joined to the domain.
+
+### Installing File and Storage Services
+
+I installed this role on both DFS servers as follows:
+
+On mgmt1-sentinels (as domain admin), I did the following:
+
+1. I right-clicked `All Servers` and selected `Add Servers`.
+2. I typed `dfs1` into the `Name (CN)` searchbar and hit `Find Now`.
+3. I clicked on `dfs1-sentinels` in the list below the search bar and pressed the arrow button in the middle of the menu.
+4. I typed `dfs2` into the `Name (CN)` searchbar and hit `Find Now` again.
+5. I clicked on `dfs2-sentinels` in the list below the search bar and pressed the arrow button in the middle of the menu.
+6. I clicked the `OK` button to add the servers.
+
+Now that the servers are added, I then did the following:
+
+1. I clicked `Manage > Add Roles and Features`.
+2. I hit `Next >` twice to arrive at Server Selection.
+3. I clicked on `dfs1-sentinels` in the list and hit `Next >`.
+4. Under `File and Storage Services`, I checked the following:
+
+```
+- ■ File and Storage Services
+  - ✓ File and iSCSI Services
+    - ✓ File Server
+    - ✓ DFS Namespaces
+    - ✓ DFS Replication
+```
+
+5. I clicked `Next >` twice, then checked `Restart the destination server automatically if required`, then clicked `Install`.
+
+And
