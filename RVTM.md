@@ -146,26 +146,23 @@ The requirements this test fully demonstrates are as follows:
 Sources:
 
 * https://www.geeksforgeeks.org/what-is-apipa-automatic-private-ip-addressing/
+* https://www.faqforge.com/windows/release-renew-dhcp-lease-windows/
 
 The terminology here is as follows:
 
 * "DHCP servers" refers to both dhcp1-sentinels and dhcp2-sentinels.
 * "Workstations" refers to both w1-sentinels and w2-sentinels.
 
-This test behaves similarly to Test 1. Start with both DHCP servers on and both workstations off. The steps are as follows:
+This test starts with the workstations on and both DHCP servers off.
 
-1. Turn on both workstations.
-2. Log into both as a domain user.
-3. Run in cmd.exe the command `ipconfig`.
-4. If both have different IP addresses that are both in the range 172.16.1.100 - 172.16.1.150 and the correct DNS and gateway, continue.
+The steps are as follows:
 
-Now shut down both workstations and turn off dhcp1-sentinels, then repeat the above steps. If Step 4 is passed, continue again.
+1. Log into both workstations (with the DHCP servers off), open cmd.exe, then on each workstation: Run `ipconfig /release`, then run `ipconfig /all`.
+2. Turn on dhcp1-sentinels. On each workstation: Run `ipconfig /release`, then run `ipconfig /all`.
+3. Turn on dhcp2-sentinels. On each workstation: Run `ipconfig /release`, then run `ipconfig /all`.
+4. Turn off dhcp1-sentinels. On each workstation, run `ipconfig /release`, then run `ipconfig /all`.
 
-Now shut down both workstations, turn off dhcp2-sentinels, and turn on dhcp1-sentinels, then repeat the above steps. If Step 4 is passed, continue again.
-
-Now shut down both workstations and dhcp2-sentinels. Then turn on both workstations. If Step 4 is failed with both computers having an IP address in the range 169.254.0.1 - 169.254.255.254, then this last sub-test is passed.
-
-If the APIPA addresses (169.254.0.1 - 169.254.255.254) only show up on the fourth sub-test (the one with both DHCP servers down), while the three previous show correct IP addresses, then this test is passed.
+If only the first step shows the APIPA range (169.254.0.1 - 169.254.255.254) while steps 2-4 show the range assigned by the DHCP servers (172.16.1.100 - 172.16.1.150), then this test is passed.
 
 # Test 6
 
