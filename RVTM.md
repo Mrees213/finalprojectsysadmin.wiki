@@ -157,10 +157,10 @@ This test starts with the workstations on and both DHCP servers off.
 
 The steps are as follows:
 
-1. Log into both workstations (with the DHCP servers off), open cmd.exe, then on each workstation: Run `ipconfig /release`, then run `ipconfig /all`.
-2. Turn on dhcp1-sentinels. On each workstation: Run `ipconfig /release`, then run `ipconfig /all`.
-3. Turn on dhcp2-sentinels. On each workstation: Run `ipconfig /release`, then run `ipconfig /all`.
-4. Turn off dhcp1-sentinels. On each workstation, run `ipconfig /release`, then run `ipconfig /all`.
+1. Log into both workstations (with the DHCP servers off), open cmd.exe, then on each workstation: Run `ipconfig /release`, then run `ipconfig /renew`, then run `ipconfig /all`.
+2. Turn on dhcp1-sentinels. On each workstation: Run `ipconfig /release`, then run `ipconfig /renew`, then run `ipconfig /all`.
+3. Turn on dhcp2-sentinels. On each workstation: Run `ipconfig /release`, then run `ipconfig /renew`, then run `ipconfig /all`.
+4. Turn off dhcp1-sentinels. On each workstation, run `ipconfig /release`, then run `ipconfig /renew`, then run `ipconfig /all`.
 
 If only the first step shows the APIPA range (169.254.0.1 - 169.254.255.254) while steps 2-4 show the range assigned by the DHCP servers (172.16.1.100 - 172.16.1.150), then this test is passed.
 
