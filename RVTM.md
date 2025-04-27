@@ -182,3 +182,21 @@ realm list
 ```
 
 If it shows that Util is joined to a Kerberos realm named `sentinels.local` whose server software is `active-directory`, then this test is passed.
+
+# Test 7
+
+## Test Name: Docker Functionality Verification
+
+**Date Performed:** April 27, 2025
+**Tester:** Derek Aquino
+**Host:** docker-sentinels (172.16.1.5)
+
+### Prerequisites:
+- Docker daemon installed and running on the host
+- Network connectivity to Docker Hub or configured container registry
+- User account with Docker permissions
+
+### Test Steps:
+1. Verified Docker service is running:
+   ```bash
+   $ sudo systemctl status docker
