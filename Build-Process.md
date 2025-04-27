@@ -889,9 +889,7 @@ Uh oh. Someone forgot to install python when setting up Ansible. Don't worry, th
 sudo apt install ansible sshpass python3-paramiko
 ```
 
-Except that didn't work. Whoops.
-
-Work in Progress.
+Except that didn't work. Whoops. I guess python is installed.
 
 # Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
 
