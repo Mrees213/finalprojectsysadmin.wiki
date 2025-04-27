@@ -891,13 +891,15 @@ sudo apt install ansible sshpass python3-paramiko
 
 Except that didn't work. Whoops. As it turns out, Python _is installed_, but it isn't being recognized by Ansible.
 
-# Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
+# Milestone 3
+
+## Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
 
 This documentation outlines the steps to configure networking using Netplan, install Docker CE on Ubuntu, and deploy Ghost CMS using SQLite.
 
 ---
 
-## Network Configuration (Netplan)
+### Network Configuration (Netplan)
 
 Edit the Netplan configuration file:
 
@@ -925,35 +927,35 @@ Apply the changes:
 
 ---
 
-## Docker Installation
+### Docker Installation
 
-### Step 1: Update and Install Prerequisites
+#### Step 1: Update and Install Prerequisites
 
     sudo apt update
     sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
 
-### Step 2: Add Docker GPG Key and Repository
+#### Step 2: Add Docker GPG Key and Repository
 
     curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
     sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
 
-### Step 3: Install Docker Engine
+#### Step 3: Install Docker Engine
 
     sudo apt update
     sudo apt install -y docker-ce docker-ce-cli containerd.io
 
-### Step 4: Start and Enable Docker Service
+#### Step 4: Start and Enable Docker Service
 
     sudo systemctl start docker
     sudo systemctl enable docker
 
-### Step 5: Verify Installation
+#### Step 5: Verify Installation
 
     sudo docker run hello-world
 
 ---
 
-## Docker User Permissions
+### Docker User Permissions
 
 To run Docker without using `sudo`:
 
@@ -963,7 +965,7 @@ To run Docker without using `sudo`:
 
 ---
 
-## Deploying Ghost CMS with SQLite
+### Deploying Ghost CMS with SQLite
 
 Run Ghost in a Docker container using SQLite:
 
@@ -982,7 +984,7 @@ Check container status:
 
 ---
 
-## Helpful Docker Commands
+### Helpful Docker Commands
 
 Remove the container:
 
@@ -999,3 +1001,11 @@ Check docker version:
 Make Sure Docker starts automatically:
 
     docker update --restart=always ghost_cms
+
+## Distributed File Systems Replication - Done by Daniel Milliren
+
+Sources:
+
+* https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfsr-overview
+
+It is time for me to do my part of the last stretch of this project: DFSR, or Distributed File Systems Replication, is the way Windows handles filesystem redundancy over a network (such as the group LAN).
