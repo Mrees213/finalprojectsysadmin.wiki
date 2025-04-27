@@ -1127,4 +1127,68 @@ Now that the servers are added, I then did the following:
 
 5. I clicked `Next >` twice, then checked `Restart the destination server automatically if required`, then clicked `Install`.
 
-And
+And everything installed properly. I repeated the 5 steps listed above for dfs2-sentinels (selecting `dfs2-sentinels` instead of `dfs1-sentinels`, of course), and it worked.
+
+### Setting up the DFS Share
+
+The DFS Share first requires me to install DFS Management tools on mgmt1-sentinels. I did that as follows:
+
+#### Installing DFS Management Tools
+
+1. Open `Manage > Add roles and features` and click `Next >` twice.
+2. Select `mgmt1-sentinels` from the list.
+3. Click `Next >` twice to get to the Features page.
+4. Check the following:
+
+```
+- ■ Remote Server Administration Tools
+  - ■ Role Administration Tools
+    - ✓ File Services Tools
+      - ✓ DFS Management Tools
+```
+
+5. Click `Next >`, check `Restart destination server automatically if required`, and then hit `Install`.
+
+And it's as simple as that for installing DFS Management tools. This allows me to remotely manage DFS roles. Time to create a DFS share.
+
+#### Creating a DFS Share
+
+The DFS Share in question is to store the workstations' home directories. I did this as follows:
+
+1. I clicked `Tools > DFS Management`.
+2. I selected `DFS Management > Namespaces` in the window that popped up.
+3. I clicked `Action > New Namespace...` from the action bar at the top of the window.
+4. In the new popup for the new namespace, I clicked `Browse...`
+5. I typed `DFS1-SENTINELS` as the object name to select and hit `OK`.
+6. In the new namespace wizard, I clicked `Next >` and waited for my input to be validated.
+7. I entered `workstation_home` as the name of the DFS share and clicked `Next >`.
+8. I left `Domain-based namespace` selected and `Enable Windows Server 2008 mode` checked and hit `Next >`.
+  * This means that the namespace is `\\sentinels.local\workstation_home`.
+9. I then hit `Create`.
+
+This doesn't handle replication, however. That has to be handled in a different section of DFS Management. The replicability functionality is due to _replication groups_, not namespaces. I did this as follows, keeping DFS Management open:
+
+1. I selected `DFS Management > Namespaces`.
+2. I clicked `Action > New Replication Group...`
+3. In the wizard that pops up, I leave the type of replication group as a `Multipurpose replication group`, since this will contain user directories, and then I clicked `Next >`.
+4. I set the name to `ws_users`, the description to `Workstation user directories go here`, and kept `sentinels.local` as the domain. I then hit `Next >`.
+5. I clicked `Add`, select `DFS1-SENTINELS` as the object name, and hit `OK` to add it to the servers containing this replication group.
+6. I clicked `Add` again, select `DFS2-SENTINELS` as the object name this time, and then hit `OK` to add it to the servers containing this replication group. I then hit `Next >`.
+7. The topology selection screen tells the admin creating the group whether or not they want a "hub" model (publisher and subscriber model), a "full mesh" model (multiple publisher model), or if they want to handle the topology later. I select "full mesh" because there are only two DFS servers and redundancy requires two-way communication. I then hit `Next >`.
+8. I left it on default settings - this means it replicates continuously on full bandwith - and then hit `Next >`.
+9. I set the primary member to be `DFS1-SENTINELS` - this is where the namespace I want to publish to is anyways - and hit `Next >`.
+10. This part is complicated. I clicked `Add`, and in the window that popped up, I clicked `Browse...`. In DFS1-SENTINELS's filesystem is the folder `C:\DFSRoots\workstation_home`. I created a new folder under there titled `ws_users` and selected this new folder as the folder to replicate and hit `OK`.
+11. I then hit `OK` on the `Add Folder to Replicate` window that opened when I had originally hit `Add...`, then I hit `Next >`.
+12. I then selected `DFS2-SENTINELS` from the menu that showed up, and then I hit `Edit...`.
+13. I selected `Enabled` in the new window, and then I hit `Browse...`
+14. I created a new folder on `DFS2-SENTINELS`, `C:\ws_users`, and then I selected that new folder and hit `OK`.
+15. I went back to the window that popped up when I hit `Edit...` in step 13 and hit `OK`. I then hit `Next >` in the wizard.
+16. I reviewed everything and hit `Create`.
+17. I then clicked `Close`, upon which the wizard notified me (this is _not_ an error) that the replication will start once the DFS servers pick up the configuration from Active Directory. The time that takes depends on AD's polling interval and replication latency. This shouldn't be a problem, so I hit `Okay`.
+
+We now have a replicated folder in a DFS namespace. Let's add a new namespace server:
+
+1. Back under `DFS Management > Namespaces`, I rightclicked the namespace I had already created and selected `Add Namespace Server...` from the right-click menu.
+2. I clicked `Browse...` in the window that popped up, added `DFS2-SENTINELS` as the object name, hit `OK`, and then hit `OK`.
+
+This results in the namespace being handled by both servers. This means we have a replicated folder in a shared namespace between both DFS servers. I therefore feel comfortable closing DFS Management.
