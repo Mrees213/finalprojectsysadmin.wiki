@@ -200,3 +200,17 @@ If it shows that Util is joined to a Kerberos realm named `sentinels.local` whos
 1. Verified Docker service is running:
    ```bash
    $ sudo systemctl status docker
+
+2. Test Docker's functionality by running a test container:
+   ```bash
+   $ docker run --rm hello-world
+
+3. Verify Docker container networking by testing network connectivity:
+   ```bash
+   $ docker run --rm alpine ping -c 4 8.8.8.8
+
+4. Verify Docker volumes functionality:
+   ```bash
+   $ docker volume create test-volume
+   $ docker volume ls | grep test-volume
+   $ docker volume rm test-volume
