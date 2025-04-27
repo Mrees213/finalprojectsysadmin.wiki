@@ -42,6 +42,11 @@ The table below is a _requirements verification traceability matrix_, or RVTM. T
 <td>Util must be joined to sentinels.local via realmd.</td>
 <td>6</td>
 </tr>
+<tr>
+<td>8</td>
+<td>Ghost CMS must be functional.</td>
+<td>7</td>
+</tr>
 </table>
 
 # Test 1
