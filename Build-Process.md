@@ -1191,4 +1191,37 @@ We now have a replicated folder in a DFS namespace. Let's add a new namespace se
 1. Back under `DFS Management > Namespaces`, I rightclicked the namespace I had already created and selected `Add Namespace Server...` from the right-click menu.
 2. I clicked `Browse...` in the window that popped up, added `DFS2-SENTINELS` as the object name, hit `OK`, and then hit `OK`.
 
-This results in the namespace being handled by both servers. This means we have a replicated folder in a shared namespace between both DFS servers. I therefore feel comfortable closing DFS Management.
+This results in the namespace being handled by both servers. This means we have a replicated folder in a shared namespace between both DFS servers. The namespaces are folders that show up as network folders - So therefore, I had to turn the ws_home folder into a namespace as well:
+
+1. I clicked `Tools > DFS Management`.
+2. I selected `DFS Management > Namespaces` in the window that popped up.
+3. I clicked `Action > New Namespace...` from the action bar at the top of the window.
+4. In the new popup for the new namespace, I clicked `Browse...`
+5. I typed `DFS2-SENTINELS` as the object name to select and hit `OK`.
+6. In the new namespace wizard, I clicked `Next >` and waited for my input to be validated.
+7. I entered `ws_users` as the name of the DFS share and clicked `Next >`.
+8. I left `Domain-based namespace` selected and `Enable Windows Server 2008 mode` checked and hit `Next >`.
+  * This means that the namespace is `\\sentinels.local\ws_users`.
+9. I then hit `Create`.
+
+This created a new namespace. Next, I added dfs1-sentinels to this new namespace:
+
+1. Back under `DFS Management > Namespaces`, I rightclicked the namespace I had already created and selected `Add Namespace Server...` from the right-click menu.
+2. I clicked `Browse...` in the window that popped up, added `DFS1-SENTINELS` as the object name, and hit `OK`.
+3. I hit `Edit Settings...`, hit `Browse...`, created the folder `C:\DFSRoots\ws_users`, then set the local path on dfs1-sentinels to `C:\DFSRoots\ws_users`, and then I hit `OK`.
+4. I then clicked `OK` on the window I opened in step 1.
+
+Tada! Since both the Namespace and Replication groups are together, I decided to publish the replication group in the namespace.
+
+1. Under `DNS Management > Replication > ws_users > Replicated Folders`, I right-clicked the entry `ws_users` in the central menu, and then I selected `Share and Publish in Namespace...`.
+2. I clicked `Next >`, as the default settings work for this purpose.
+3. DFS1-SENTINELS required me to set its shared folder. I clicked `Edit...` and set the new shared folder to `ws_users1`, setting the permissions so that Administrators have full access and everyone else gets read-only. I then clicked `OK` and then `Next >`.
+4. I clicked `Browse...` and set the parent folder to `\\sentinels.local\workstation_home\`, and then clicked `OK`.
+5. I set the name of the new folder to `users` and clicked `Next >`.
+6. I reviewed everything and clicked `Share`.
+
+And both ws_users and users show up:
+
+![dfs_share](https://github.com/user-attachments/assets/ecbde217-66bd-416a-8175-fd172c2f51a2)
+
+Great.
