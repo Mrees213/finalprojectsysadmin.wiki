@@ -47,6 +47,11 @@ The table below is a _requirements verification traceability matrix_, or RVTM. T
 <td>Ghost CMS must be functional.</td>
 <td>7</td>
 </tr>
+<tr>
+<td>9</td>
+<td>DFS Namespace \\sentinels.local\workstation_home\users must be redundant.</td>
+<td>8</td>
+</tr>
 </table>
 
 # Test 1
@@ -173,7 +178,7 @@ If only the first step shows the APIPA range (169.254.0.1 - 169.254.255.254) whi
 
 This test fully demonstrates the following requirements:
 
-**7** Util is joined to Domain via realmd
+**7** - Util is joined to Domain via realmd
 
 Run the following command on util as any user:
 
@@ -214,3 +219,19 @@ If it shows that Util is joined to a Kerberos realm named `sentinels.local` whos
    $ docker volume create test-volume
    $ docker volume ls | grep test-volume
    $ docker volume rm test-volume
+
+# Test 8
+
+This fully demonstrates the following requirement:
+
+**9** - \\sentinels.local\workstation_home\users namespace is redundant.
+
+Start with both DFS servers on. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
+
+Now turn off dfs1-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
+
+Now turn dfs2-sentinels on, then turn off dfs1-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
+
+Now turn off dfs2-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it does **not** show up, then continue.
+
+If all four sub-tests are passed, then this test is passed.
