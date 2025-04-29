@@ -891,6 +891,34 @@ sudo apt install ansible sshpass python3-paramiko
 
 Except that didn't work. Whoops. As it turns out, Python _is installed_, but it isn't being recognized by Ansible.
 
+### Python
+
+I looked for a source and I found it on April 28th:
+
+* https://dev.to/vidyasagarmsc/ansible-no-python-interpreters-found-for-host-4dpf
+
+At this point, this process is happening while work is primarily focused on Milestone 3 tasks, so I will, from this point forward in this section on Ansible, be referencing `dfs1-sentinels`, `dfs2-sentinels`, and `docker-sentinels`, since they've been installed by this point in time (see the Milestone 3 portion of the doc for more information on how those three were set up). This takes place _after_ the set up of Ghost CMS and the DFS share.
+
+This source explains that the error shown above happens when Python 3 does not exist on a target system. What I did to find the entire output is the following command from `/home/ansible/playbook` as the ansible user on mgmt2-sentinels:
+
+```bash
+ansible all -a id -i inv.txt 2>test_output.txt
+```
+
+That command put the stderr from the test (the warnings shown in the screenshot) into test_output.txt. From here, I can figure out what systems need Python 3 to be manually installed.
+
+The problematic machines, based on opening the file with `nano test_output.txt`, are dhcp1-sentinels, dhcp2-sentinels, and util.
+
+The next option is to show the test output for the Windows machines, which the previous command could not test, so therefore, I ran the following command:
+
+```bash
+ansible windows -a pwd -i inv.txt -u daniel.milliren-adm@sentinels.local --ask-pass 2>wintest_output.txt
+```
+
+This does a nearly identical test (this time with `pwd` as the command) on the Windows machines instead of the Linux machines. Opening up wintest_output.txt in nano shows that the windows servers don't have python either. The DFS servers weren't in the inventory when I ran this command.
+
+However, since DFS servers and docker aren't configured to use SSH yet, I can safely assume that they don't have Python either for now. This means that SSH has to be set up for the DFS servers and docker, and python needs to be installed (`python3-paramiko` for ubuntu, I have to research for CentOS 7/Rocky Linux). I'm working on this.
+
 # Milestone 3
 
 ## Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
