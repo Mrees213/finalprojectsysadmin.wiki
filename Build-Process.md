@@ -917,7 +917,9 @@ ansible windows -a pwd -i inv.txt -u daniel.milliren-adm@sentinels.local --ask-p
 
 This does a nearly identical test (this time with `pwd` as the command) on the Windows machines instead of the Linux machines. Opening up wintest_output.txt in nano shows that the windows servers don't have python either. The DFS servers weren't in the inventory when I ran this command.
 
-However, since DFS servers and docker aren't configured to use SSH yet, I can safely assume that they don't have Python either for now. This means that SSH has to be set up for the DFS servers and docker, and python needs to be installed (`python3-paramiko` for ubuntu, I have to research for CentOS 7/Rocky Linux). I'm working on this.
+However, since DFS servers and docker aren't configured to use SSH yet, I can safely assume that they don't have Python either for now. This means that SSH has to be set up for the DFS servers and docker, and python needs to be installed. According to the article, the version _has_ to match. The python version, according to the output of `python3 --version`, is Python 3.10.12.
+
+This section is a work in progress.
 
 # Milestone 3
 
