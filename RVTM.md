@@ -45,7 +45,7 @@ The table below is a _requirements verification traceability matrix_, or RVTM. T
 <tr>
 <td>8</td>
 <td>Ghost CMS must be functional.</td>
-<td>7</td>
+<td>7 & 9</td>
 </tr>
 <tr>
 <td>9</td>
@@ -190,6 +190,12 @@ If it shows that Util is joined to a Kerberos realm named `sentinels.local` whos
 
 # Test 7
 
+This test partially demonstrates the following requirement:
+
+**8** - Ghost CMS must be functional
+
+Demonstrating requirement 8 means passing _both_ Test 7 _and_ Test 9.
+
 ## Test Name: Docker Functionality Verification
 
 **Date Performed:** April 27, 2025
@@ -220,8 +226,30 @@ If it shows that Util is joined to a Kerberos realm named `sentinels.local` whos
    $ docker volume ls | grep test-volume
    $ docker volume rm test-volume
 
+# Test 8
 
-# Test Suite: Ghost CMS Verification
+This fully demonstrates the following requirement:
+
+**9** - \\sentinels.local\workstation_home\users namespace is redundant.
+
+Start with both DFS servers on. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
+
+Now turn off dfs1-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
+
+Now turn dfs2-sentinels on, then turn off dfs1-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
+
+Now turn off dfs2-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it does **not** show up, then continue.
+
+If all four sub-tests are passed, then this test is passed.
+
+# Test 9: Ghost CMS Verification
+
+This test partially demonstrates the following requirement:
+
+**8** - Ghost CMS must be functional
+
+Demonstrating requirement 8 means passing _both_ Test 7 _and_ Test 9.
+
 **Date Performed:** April 28, 2025
 **Tester:** Derek Aquino
 **Host:** ghost_cms (172.16.1.5)
@@ -278,20 +306,3 @@ If it shows that Util is joined to a Kerberos realm named `sentinels.local` whos
    ```bash
    $ docker stats --no-stream ghost_cms
    ```
-
-
-# Test 8
-
-This fully demonstrates the following requirement:
-
-**9** - \\sentinels.local\workstation_home\users namespace is redundant.
-
-Start with both DFS servers on. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
-
-Now turn off dfs1-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
-
-Now turn dfs2-sentinels on, then turn off dfs1-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it shows up, then continue.
-
-Now turn off dfs2-sentinels. Access \\sentinels.local\workstation_home\users from any Windows GUI system as domain admin. If it does **not** show up, then continue.
-
-If all four sub-tests are passed, then this test is passed.
