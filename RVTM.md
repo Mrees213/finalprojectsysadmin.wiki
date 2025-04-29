@@ -220,6 +220,66 @@ If it shows that Util is joined to a Kerberos realm named `sentinels.local` whos
    $ docker volume ls | grep test-volume
    $ docker volume rm test-volume
 
+
+# Test Suite: Ghost CMS Verification
+**Date Performed:** April 28, 2025
+**Tester:** Derek Aquino
+**Host:** ghost_cms (172.16.1.5)
+
+### Prerequisites:
+- Docker daemon installed and running on the host
+- Ghost CMS container configured and deployed
+- Network connectivity to the Ghost container
+- User account with Docker permissions
+
+### Test Steps:
+
+1. Verify the Ghost container is running:
+   ```bash
+   $ docker ps | grep ghost_cms
+   ```
+
+2. Check container logs for successful startup:
+   ```bash
+   $ docker logs ghost_cms | grep "Ghost server started"
+   ```
+
+3. Verify the Ghost process is listening on port 2368:
+   ```bash
+   $ sudo netstat -tuln | grep 2368
+   ```
+
+4. Test HTTP connectivity to Ghost:
+   ```bash
+   $ curl -I http://172.16.1.5:2368
+   ```
+
+5. Verify Ghost homepage returns valid HTML:
+   ```bash
+   $ curl -s http://172.16.1.5:2368 | grep -i "<html"
+   ```
+
+6. Test connectivity to Ghost admin panel:
+   ```bash
+   $ curl -I http://172.16.1.5:2368/ghost/
+   ```
+
+7. Verify data persistence:
+   ```bash
+   # First, restart the container
+   $ docker restart ghost_cms
+   
+   # Then check if it comes back up with the same configuration
+   $ sleep 10
+   $ docker logs ghost_cms | grep "Ghost server started"
+   ```
+
+8. Check resource usage:
+   ```bash
+   $ docker stats --no-stream ghost_cms
+   ```
+
+
 # Test 8
 
 This fully demonstrates the following requirement:
