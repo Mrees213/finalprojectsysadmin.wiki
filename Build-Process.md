@@ -891,13 +891,13 @@ sudo apt install ansible sshpass python3-paramiko
 
 Except that didn't work. Whoops. As it turns out, Python _is installed_, but it isn't being recognized by Ansible.
 
-### Python
+## Setting up Python - done by Daniel Milliren
 
 I looked for a source and I found it on April 28th:
 
 * https://dev.to/vidyasagarmsc/ansible-no-python-interpreters-found-for-host-4dpf
 
-At this point, this process is happening while work is primarily focused on Milestone 3 tasks, so I will, from this point forward in this section on Ansible, be referencing `dfs1-sentinels`, `dfs2-sentinels`, and `docker-sentinels`, since they've been installed by this point in time (see the Milestone 3 portion of the doc for more information on how those three were set up). This takes place _after_ the set up of Ghost CMS and the DFS share.
+At this point, **this process is happening while work is primarily focused on Milestone 3 tasks**, so I will, from this point forward in this section on Ansible, be referencing `dfs1-sentinels`, `dfs2-sentinels`, and `docker-sentinels`, since they were set up before I started work on manually installing Python on all 9 of the systems that mgmt2-sentinels now manages.
 
 This source explains that the error shown above happens when Python 3 does not exist on a target system. What I did to find the entire output is the following command from `/home/ansible/playbook` as the ansible user on mgmt2-sentinels:
 
