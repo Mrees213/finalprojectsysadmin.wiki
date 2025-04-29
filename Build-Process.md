@@ -917,9 +917,29 @@ ansible windows -a pwd -i inv.txt -u daniel.milliren-adm@sentinels.local --ask-p
 
 This does a nearly identical test (this time with `pwd` as the command) on the Windows machines instead of the Linux machines. Opening up wintest_output.txt in nano shows that the windows servers don't have python either. The DFS servers weren't in the inventory when I ran this command.
 
-However, since DFS servers and docker aren't configured to use SSH yet, I can safely assume that they don't have Python either for now. This means that SSH has to be set up for the DFS servers and docker, and python needs to be installed. According to the article, the version _has_ to match. The python version, according to the output of `python3 --version`, is Python 3.10.12.
+However, since DFS servers and docker aren't configured to use SSH yet, I can safely assume that they don't have Python either for now. This means that SSH has to be set up for the DFS servers and docker, and python needs to be installed. mgmt2-sentinel's python version, according to the output of `python3 --version`, is Python 3.10.12, and `ansible --version | grep 'python version'` states that the python version Ansible believes to be present on mgmt2-sentinels is also Python 3.10.12, meaning that there is no mismatch on mgmt2-sentinels itself.
 
-This section is a work in progress.
+That leaves me with installing python on the other hosts. Let's first look at Windows:
+
+The official download page of Python for Windows is linked below:
+
+* https://www.python.org/downloads/windows/
+
+The official download link for version 3.12.10 for Windows is below:
+
+* https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe
+
+On the windows systems, I opened cmd.exe and ran the following in C:\Users\daniel.milliren-adm:
+
+```cmd
+curl https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe --output python-3.12.10-install.exe
+powershell ls
+python-3.12.10-install.exe
+```
+
+This downloads the Python installer and saves it to a file, checks the user folder for the installer, and runs it. I clicked `Install Now` to get Python to do a default install. I clicked `Disable Path Length Limit` just in case and clicked `Close`. On mgmt2-sentinels, an elevated shell was needed to run the installer.
+
+Work in progress.
 
 # Milestone 3
 
