@@ -968,7 +968,17 @@ ansible    ALL=(ALL)    NOPASSWD: ALL
 
 This means that I won't be given a billion password requests whenever I try to do anything with Ansible from Linux systems that should be able to handle this passwordlessly.
 
-Work in progress.
+### Python on Ubuntu
+
+Ubuntu uses a different package manager (`apt`) from Rocky OS. Thankfully, _my laptop runs on a fork of Ubuntu_, namely Zorin OS. This means that `apt` is something I have to use on occasion when installing new software.
+
+Relying on my laptop's own man page for apt, I plan to run the following command:
+
+```bash
+apt install python=3.12.10
+```
+
+But I can't SSH in, because the ansible user either does not exist on docker or it doesn't have the password everyone had agreed upon.
 
 # Milestone 3
 
