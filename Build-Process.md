@@ -974,11 +974,74 @@ Ubuntu uses a different package manager (`apt`) from Rocky OS. Thankfully, _my l
 
 Relying on my laptop's own man page for apt, I plan to run the following command:
 
+After derek created the ansible user for docker-sentinels, I ran the following as mgmt2-sentinels' ansible user:
+
 ```bash
-apt install python=3.12.10
+ssh-copy-id docker-sentinels
+ssh docker-sentinels
 ```
 
-But I can't SSH in, because the ansible user either does not exist on docker or it doesn't have the password everyone had agreed upon.
+Now that I was remotely logged into docker-sentinels, I checked the following source and `man apt`:
+
+* https://phoenixnap.com/kb/how-to-install-python-3-ubuntu
+
+Then I ran the following based on those sources:
+
+```bash
+sudo apt update
+sudo apt install python3
+```
+
+This installed Python 3.10.12.
+
+I then restarted the services apt asked me to restart, and I then ran the following:
+
+```bash
+sudo nano /etc/sudoers.d/sys265
+```
+
+I set that file's contents to the following:
+
+```
+ansible    ALL=(ALL)    NOPASSWD: ALL
+```
+
+Also note that at some point after Derek set up Docker and I set up DFS, I changed `/home/ansible/playbook/inv.txt` to the following:
+
+```
+[windows]
+mgmt1-sentinels
+dc1-sentinels
+dc2-sentinels
+dfs1-sentinels
+dfs2-sentinels
+[windows:vars]
+ansible_shell_type=powershell
+
+[linux]
+dhcp1-sentinels
+dhcp2-sentinels
+util
+docker-sentinels
+
+[dhcp]
+dhcp1-sentinels
+dhcp2-sentinels
+
+[dc]
+dc1-sentinels
+dc2-sentinels
+[dc:vars]
+ansible_shell_type=powershell
+
+[dfs]
+dfs1-sentinels
+dfs2-sentinels
+[dfs:vars]
+ansible_shell_type=powershell
+```
+
+And boom! Everything's set up for Ansible. I just have to work on the playbook, configure SSH for the DFS machines, and I should be good to go.
 
 # Milestone 3
 
