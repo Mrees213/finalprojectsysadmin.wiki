@@ -919,7 +919,11 @@ This does a nearly identical test (this time with `pwd` as the command) on the W
 
 However, since DFS servers and docker aren't configured to use SSH yet, I can safely assume that they don't have Python either for now. This means that SSH has to be set up for the DFS servers and docker, and python needs to be installed. mgmt2-sentinel's python version, according to the output of `python3 --version`, is Python 3.10.12, and `ansible --version | grep 'python version'` states that the python version Ansible believes to be present on mgmt2-sentinels is also Python 3.10.12, meaning that there is no mismatch on mgmt2-sentinels itself.
 
-That leaves me with installing python on the other hosts. Let's first look at Windows:
+That leaves me with installing python on the other hosts.
+
+### Python on Windows
+
+Let's first look at Windows:
 
 The official download page of Python for Windows is linked below:
 
@@ -937,7 +941,32 @@ powershell ls
 python-3.12.10-install.exe
 ```
 
-This downloads the Python installer and saves it to a file, checks the user folder for the installer, and runs it. I clicked `Install Now` to get Python to do a default install. I clicked `Disable Path Length Limit` just in case and clicked `Close`. On mgmt2-sentinels, an elevated shell was needed to run the installer.
+This downloads the Python installer and saves it to a file, checks the user folder for the installer, and runs it. I clicked `Install Now` to get Python to do a default install. I clicked `Disable Path Length Limit` just in case and clicked `Close`. On mgmt1-sentinels, an elevated shell was needed to run the installer.
+
+### Python on Rocky Linux
+
+The next thing to do was to do install Python on the Linux systems as well.
+
+Source:
+
+* https://computingforgeeks.com/install-python-3-11-on-rocky-almalinux-9/
+
+It seemed like I might be able to install Python 3 on the Rocky Linux systems.
+
+I logged into mgmt2-sentinels, and then sudo-ed into the ansible account. From there, I used SSH to log into each system passwordlessly, and then I ran the following commands on each system:
+
+```bash
+sudo dnf -y update
+sudo dnf install python3.11 -y
+```
+
+When doing this, I also ran `sudo nano /etc/sudoers.d/sys265` on dhcp1-sentinels and dhcp2-sentinels and setting the contents of that file to the following:
+
+```
+ansible    ALL=(ALL)    NOPASSWD: ALL
+```
+
+This means that I won't be given a billion password requests whenever I try to do anything with Ansible from Linux systems that should be able to handle this passwordlessly.
 
 Work in progress.
 
@@ -1275,3 +1304,15 @@ And both ws_users and users show up:
 ![dfs_share](https://github.com/user-attachments/assets/ecbde217-66bd-416a-8175-fd172c2f51a2)
 
 Great.
+
+## Installing Group Policy Management - Done by Daniel Milliren
+
+Since Morgan couldn't do GPO stuff without this particular feature, I installed it on mgmt1-sentinels as follows:
+
+1. I opened Server Manager and clicked `Manage > Add Roles and Features`.
+2. I selected mgmt1-sentinels under the `Server Selection` section.
+3. Under `Features`, I checked `Group Policy Management`.
+4. Under `Confirmation`, I checked `Restart destination server if required`.
+5. I clicked `Install`.
+
+Now Morgan can do the GPO stuff. Hooray.
