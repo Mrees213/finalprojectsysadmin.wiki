@@ -1080,6 +1080,106 @@ Now that it's established that installing Python does _not_ fix this error on Wi
 
 Work in Progress.
 
+## Running Ansible Playbooks - Done by Daniel Milliren
+
+A quick reminder that we still have that playbook from earlier at ~/playbook/nginx_install.yaml:
+
+```yaml
+---
+- name: Install NGINX on util
+  hosts: util
+  become: true
+  tasks:
+  - name: Install NGINX
+    nginxinc.nginx_unit:
+
+- name: Configure NGINX on util
+  hosts: util
+  become: true
+  tasks:
+  - name: Enable Dynamic Templates
+    nginxinc.nginx_config:
+      nginx_config_html_demo_template_enable: true
+```
+
+I'll first test things by running this playbook. It should only affect util, and is a good start for testing how to go forwards. It didn't work and pointed to the indentation as a syntax error. I've therefore changed the indentation as follows:
+
+```yaml
+---
+- name: Install NGINX on util
+  hosts: util
+  become: true
+  tasks:
+    - name: Install NGINX
+      nginxinc.nginx_unit:
+
+- name: Configure NGINX on util
+  hosts: util
+  become: true
+  tasks:
+    - name: Enable Dynamic Templates
+      nginxinc.nginx_config:
+        nginx_config_html_demo_template_enable: true
+```
+
+This didn't run, so I ran ansible-lint after reversing the indentation changes:
+
+```bash
+sudo apt install ansible-lint
+ansible-lint nginx_install.yaml
+```
+
+This showed one fatal error: nginxinc.nginx_unit did not properly resolve. Thankfully, NGINX has official playbooks. I'll cite one of the official playbooks for NGINX Unit:
+
+* https://github.com/nginxinc/ansible-role-nginx-unit/blob/main/molecule/common/playbooks/default_converge.yml
+
+This includes the following snippet:
+
+```yaml
+...
+tasks:
+- name: Install NGINX Unit
+  include_role:
+    name: ansible-role-nginx-unit
+  vars:
+...
+```
+
+Ansible Documentation describes how this works in the following source:
+
+* https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_role_module.html
+
+On that basis, I changed nginx_install.yaml to the following:
+
+```yaml
+---
+- name: Install NGINX on util
+  hosts: util
+  become: true
+  tasks:
+    - name: Install NGINX
+      include_role:
+        - nginxinc.nginx_unit
+
+- name: Configure NGINX on util
+  hosts: util
+  become: true
+  tasks:
+    - name: Enable Dynamic Templates
+      nginxinc.nginx_config:
+        nginx_config_html_demo_template_enable: true
+```
+
+This still didn't work:
+
+![AnsiblePlaybookIssue](https://github.com/user-attachments/assets/2cf053ad-d2b9-432f-8001-b35d47430597)
+
+I can _at least_ test Ansible's ability to remotely run commands with the following command, which is also in the RVTM:
+
+```bash
+ansible linux -a pwd -i inv.txt
+```
+
 # Milestone 3
 
 ## Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
