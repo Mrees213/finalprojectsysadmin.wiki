@@ -52,6 +52,11 @@ The table below is a _requirements verification traceability matrix_, or RVTM. T
 <td>DFS Namespace \\sentinels.local\workstation_home\users must be redundant.</td>
 <td>8</td>
 </tr>
+<tr>
+<td>10</td>
+<td>Ansible can run commands against the Linux machines</td>
+<td>10</td>
+</tr>
 </table>
 
 # Test 1
@@ -306,3 +311,17 @@ Demonstrating requirement 8 means passing _both_ Test 7 _and_ Test 9.
    ```bash
    $ docker stats --no-stream ghost_cms
    ```
+
+# Test 10: Ansible Commands
+
+This fully demonstrates the following requirement:
+
+**10** - The ability to remotely run commands on linux machines dhcp1-sentinels, dhcp2-sentinels, util, and docker-sentinels.
+
+Run the following command:
+
+```bash
+ansible linux -a pwd -i inv.txt
+```
+
+If no errors occur, then this test is passed.
