@@ -1043,6 +1043,43 @@ ansible_shell_type=powershell
 
 And boom! Everything's set up for Ansible. I just have to work on the playbook, configure SSH for the DFS machines, and I should be good to go.
 
+Configuring SSH on the DFS machines was as simple as running the following commands in powershell as a named domain admin:
+
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+Set-ItemProperty "HKLM:\Software\Microsoft\PowerShell\1\ShellIds" -Name ConsolePrompting -Value $true
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+```
+
+And boom! That's the last of the SSH setup, finally. I had to go back and fix dfs2-sentinels' DefaultShell using [Set-ItemProperty](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-itemproperty?view=powershell-7.5) as follows:
+
+```powershell
+Set-ItemProperty HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -Force
+```
+
+### Going Back to mgmt2-sentinels
+
+Now that everything is configured, I ran the following test commands from mgmt2-sentinels as ansible from the /home/ansible/playbook directory:
+
+```bash
+ansible linux -a pwd -i inv.txt
+ansible windows -a pwd -i inv.txt -u daniel.milliren-adm@sentinels.local --ask-pass
+```
+
+The latter didn't work, as it still didn't detect python for some reason, and "host key checking" was disabled. I fixed the host key checking issue by simply manually doing SSH myself into dfs1-sentinels and dfs2-sentinels, but the python issue exists for all of the Windows Servers.
+
+Linux systems, however, are working fine with ansible.
+
+## Getting to the Bottom of the Issue - Done by Daniel Milliren
+
+Now that it's established that installing Python does _not_ fix this error on Windows, I started to do my research.
+
+* https://techdirectarchive.com/2020/04/18/ansible-no-python-interpreters-found-for-host-tried-usr-bin-python-python3-7-python3-6-python3-5-python2-7-python2-6-usr-libexec-platform-python/
+
+Work in Progress.
+
 # Milestone 3
 
 ## Docker & Ghost CMS Deployment on Ubuntu - **Done by Derek Aquino**
