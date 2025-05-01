@@ -324,4 +324,4 @@ Run the following command:
 ansible linux -a pwd -i inv.txt
 ```
 
-If no errors occur, then this test is passed.
+If the commands are all shown as "OK" or "CHANGED", then this test is passed.
