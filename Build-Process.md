@@ -1525,8 +1525,11 @@ Since Morgan couldn't do GPO stuff without this particular feature, I installed 
 4. Under `Confirmation`, I checked `Restart destination server if required`.
 5. I clicked `Install`.
 
-Now Morgan can do the GPO stuff. Hooray. From morgan rees himself, Morgan rees gpo hell: 1. Create an AD security group called linux-admins
+Now Morgan can do the GPO stuff. Hooray.
 
+## GPOs - Done by Morgan Rees
+
+From morgan rees himself, Morgan rees gpo hell: 1. Create an AD security group called linux-admins
 
 Open Active Directory Users and Computers (ADUC).
 
