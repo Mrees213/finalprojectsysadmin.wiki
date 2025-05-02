@@ -1525,4 +1525,85 @@ Since Morgan couldn't do GPO stuff without this particular feature, I installed 
 4. Under `Confirmation`, I checked `Restart destination server if required`.
 5. I clicked `Install`.
 
-Now Morgan can do the GPO stuff. Hooray.
+Now Morgan can do the GPO stuff. Hooray. From morgan rees himself, Morgan rees gpo hell: 1. Create an AD security group called linux-admins
+
+
+Open Active Directory Users and Computers (ADUC).
+
+Right-click on the Organizational Unit (OU) you want (or "Users" if no OU).
+
+Click New → Group.
+
+Name the group: linux-admins.
+
+Set the scope: Global or Universal (depending on your domain design).
+
+Set type: Security.
+
+2. Members of linux-admins can sudo to root on a Linux system
+s (requires Linux system joined to AD):
+
+Ensure your Linux system is joined to the domain
+(usually via realmd, sssd, adcli, or sssd.conf if manual).
+
+bash
+Copy
+Edit
+sudo realm join --user=administrator yourdomain.local
+Install SSSD and configure it to use AD groups for access control.
+
+Configure sudoers to allow members of linux-admins to use sudo:
+
+Edit /etc/sudoers safely with visudo.
+
+Add this line:
+
+bash
+Copy
+Edit
+%linux-admins@yourdomain.local ALL=(ALL) ALL
+(Notice the % means "group", and you may need the domain suffix.)
+
+Optional but useful:
+
+In /etc/sssd/sssd.conf, you can specify:
+
+ini
+Copy
+Edit
+[domain/yourdomain.local]
+ad_access_filter = (memberOf=CN=linux-admins,OU=yourOU,DC=yourdomain,DC=local)
+Restart sssd:
+
+bash
+Copy
+Edit
+sudo systemctl restart sssd
+3. Create Domain GPO: Allow W1 + W2 to Remote Desktop between each other
+
+
+Open Group Policy Management (GPMC).
+
+Create a new GPO, e.g., Allow RDP Between W1 and W2.
+
+Edit the GPO:
+
+Go to:
+Computer Configuration → Policies → Windows Settings → Security Settings → Windows Firewall with Advanced Security → Inbound Rules.
+
+Create a new inbound rule:
+
+Rule Type: Predefined → Remote Desktop → Enable the rule.
+
+Also:
+
+Go to System Properties → Remote → Allow remote desktop connections via GPO:
+
+pgsql
+Copy
+Edit
+Computer Configuration → Policies → Administrative Templates → Windows Components → Remote Desktop Services → Remote Desktop Session Host → Connections
+Set Allow users to connect remotely → Enabled.
+
+Scope the GPO to only apply to W1 and W2 computers.
+(Link the GPO to the OU where W1 and W2 are located, or apply security filtering.)
